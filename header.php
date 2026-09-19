@@ -18,6 +18,43 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&amp;display=swap" rel="stylesheet">
 
+<style>
+/* Compact & Sleek Page Title Hero Banner */
+.page-title {
+  position: relative !important;
+  width: 100% !important;
+  padding: 45px 0px 35px 0px !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.page-title .title {
+  position: relative !important;
+  display: block !important;
+  margin-bottom: 0px !important;
+}
+
+.page-title .title h1 {
+  font-size: 32px !important;
+  line-height: 42px !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+@media (max-width: 767px) {
+  .page-title {
+    padding: 30px 0px 20px 0px !important;
+  }
+  .page-title .title h1 {
+    font-size: 24px !important;
+    line-height: 32px !important;
+  }
+}
+</style>
+
 <?php wp_head(); ?>
 </head>
 
