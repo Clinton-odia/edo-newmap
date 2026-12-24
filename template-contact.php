@@ -30,8 +30,8 @@ get_header(); ?>
                 <div class="info-block-one h-100 bg-white p-4 rounded shadow-sm text-center">
                     <div class="icon-box text-success mb-3" style="font-size: 40px;"><i class="flaticon-phone-with-wire"></i></div>
                     <h4 class="font-weight-bold mb-2">Telephone & WhatsApp</h4>
-                    <p class="text-muted mb-2">+234 817 315 0000<br>+234 817 375 0000</p>
-                    <a href="https://wa.me/2348173150000?text=Hello%20EDO%20NEWMAP-EIB" target="_blank" class="btn btn-sm btn-success mt-2">
+                    <p class="text-muted mb-2"><?php edonewmap_render_phone_links( '<br>', 'text-muted' ); ?></p>
+                    <a href="<?php echo esc_url( edonewmap_get_whatsapp_url( 'Hello EDO NEWMAP-EIB' ) ); ?>" target="_blank" class="btn btn-sm btn-success mt-2">
                         <i class="fab fa-whatsapp mr-1"></i> Live WhatsApp Chat
                     </a>
                 </div>

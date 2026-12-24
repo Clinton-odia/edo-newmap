@@ -189,7 +189,7 @@
                                     <h4>Contact Info</h4>
                                     <ul>
                                         <li>5th Floor, Block D, Secretariat Complex, Sapele Road,Benin City, Edo State, Nigeria.</li>
-                                        <li>+2348173150000, +2348173750000</li>
+                                        <li><?php edonewmap_render_phone_links(); ?></li>
                                         <li><a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>"><?php echo esc_html( edonewmap_get_official_email() ); ?></a></li>
                                     </ul>
                                 </div>
@@ -221,8 +221,7 @@
                         </div>
                         <div class="right-column pull-right clearfix">
                             <ul class="info-list clearfix">
-                                <li><i class="flaticon-phone-with-wire text-white"></i>+2348173150000, +2348173750000 
-</li>
+                                <li><i class="flaticon-phone-with-wire text-white"></i><?php echo esc_html( edonewmap_get_official_phones_text() ); ?></li>
                                 <!--<li><i class="flaticon-fast text-white"></i><a href="index.html">Today: 09.00 to 18.45</a></li>-->
                             </ul>
                             <ul class="social-links clearfix">
@@ -439,7 +438,7 @@
                     <h4>Contact Info</h4>
                     <ul>
                         <li>Chicago 12, Melborne City, USA</li>
-                        <li><a href="tel:+8801682648101">+88 01682648101</a></li>
+                        <li><?php edonewmap_render_phone_links(); ?></li>
                         <li><a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>"><?php echo esc_html( edonewmap_get_official_email() ); ?></a></li>
                     </ul>
                 </div>

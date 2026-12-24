@@ -46,6 +46,56 @@ function edonewmap_get_official_email() {
 }
 
 /**
+ * Returns the official contact telephone numbers for EDO NEWMAP-EIB.
+ *
+ * @return array<int, string>
+ */
+function edonewmap_get_official_phones() {
+	return array(
+		'+234 803 369 7747',
+		'+234 703 662 7223',
+	);
+}
+
+/**
+ * Returns the official telephone numbers as a comma-separated string.
+ *
+ * @return string
+ */
+function edonewmap_get_official_phones_text() {
+	return implode( ', ', edonewmap_get_official_phones() );
+}
+
+/**
+ * Renders clickable tel: links for the official telephone numbers.
+ *
+ * @param string $separator  Separator HTML between numbers (e.g. ', ' or '<br>').
+ * @param string $link_class Optional CSS class applied to each anchor.
+ * @return void
+ */
+function edonewmap_render_phone_links( $separator = ', ', $link_class = '' ) {
+	$class_attr = ! empty( $link_class ) ? ' class="' . esc_attr( $link_class ) . '"' : '';
+	$links      = array();
+
+	foreach ( edonewmap_get_official_phones() as $phone ) {
+		$tel     = preg_replace( '/[^0-9+]/', '', $phone );
+		$links[] = '<a href="' . esc_attr( 'tel:' . $tel ) . '"' . $class_attr . '>' . esc_html( $phone ) . '</a>';
+	}
+
+	echo implode( $separator, $links ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+
+/**
+ * Returns the official WhatsApp Live Support URL.
+ *
+ * @param string $message Optional prefilled greeting text.
+ * @return string
+ */
+function edonewmap_get_whatsapp_url( $message = 'Hello EDO NEWMAP-EIB Team' ) {
+	return 'https://wa.me/2347036627223?text=' . rawurlencode( $message );
+}
+
+/**
  * Returns the official EDO NEWMAP-EIB social media profiles.
  *
  * @return array<int, array<string, string>>

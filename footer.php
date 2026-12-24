@@ -79,7 +79,7 @@
                                 </li>
                                 <li>
                                     <h5>Phone</h5>
-                                    <p>+2348173150000, +2348173750000</p>
+                                    <p><?php edonewmap_render_phone_links(); ?></p>
                                 </li>
                                 <li>
                                     <h5>Email</h5>
@@ -128,7 +128,7 @@
 
 
 <!-- Floating WhatsApp Live Chat Widget (TOR §4B #11) -->
-<a href="https://wa.me/2348173150000?text=Hello%20EDO%20NEWMAP-EIB%20Team" target="_blank" class="whatsapp-float-btn"
+<a href="<?php echo esc_url( edonewmap_get_whatsapp_url( 'Hello EDO NEWMAP-EIB Team' ) ); ?>" target="_blank" class="whatsapp-float-btn"
     title="Chat with EDO NEWMAP-EIB Support">
     <i class="fab fa-whatsapp"></i>
     <span class="whatsapp-text">Live Support</span>
