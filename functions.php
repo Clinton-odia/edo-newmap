@@ -259,6 +259,11 @@ if (!is_admin()) {
     }
 }
 
+// 4. Exclude user/author archives from XML sitemaps to match user enumeration hardening
+add_filter('wp_sitemaps_add_provider', function($provider, $name) {
+    return ('users' === $name) ? false : $provider;
+}, 10, 2);
+
 /**
  * Performance & SEO Optimization (TOR §4F & §4H)
  */

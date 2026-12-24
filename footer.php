@@ -138,7 +138,8 @@
     .whatsapp-float-btn {
         position: fixed;
         bottom: 25px;
-        right: 25px;
+        left: 25px;
+        right: auto;
         background-color: #25d366;
         color: #fff !important;
         border-radius: 50px;
@@ -163,14 +164,25 @@
         box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.4);
     }
 
+    .scroll-top.open {
+        bottom: 95px;
+    }
+
     @media (max-width: 767px) {
         .whatsapp-float-btn .whatsapp-text {
             display: none;
         }
 
         .whatsapp-float-btn {
+            bottom: 18px;
+            left: 18px;
             padding: 14px;
             border-radius: 50%;
+        }
+
+        .scroll-top.open {
+            bottom: 90px;
+            right: 18px;
         }
     }
 
@@ -218,6 +230,20 @@
 </style>
 
 <?php wp_footer(); ?>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b2cfcc3c6b19144448c10e1/1kajrmnkr';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 
 </body>
 

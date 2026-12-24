@@ -119,3 +119,62 @@ function edonewmap_render_social_links( $args = array() ) {
 		}
 	}
 }
+
+/**
+ * Renders a split hero carousel slide with a right-aligned masked photo and left text overlay.
+ *
+ * @param array<string, string> $args Slide configuration (`image`, `aria_label`, `eyebrow`, `title`, `description`, `slide_class`).
+ * @return void
+ */
+function edonewmap_render_hero_split_slide( $args ) {
+	$defaults = array(
+		'image'       => '',
+		'aria_label'  => '',
+		'eyebrow'     => '',
+		'title'       => '',
+		'description' => '',
+		'slide_class' => '',
+	);
+	$args     = wp_parse_args( $args, $defaults );
+	if ( empty( $args['image'] ) ) {
+		return;
+	}
+
+	$image_url   = get_template_directory_uri() . '/assets/images/banner/' . ltrim( $args['image'], '/' );
+	$slide_class = trim( 'slide-item governor-slide ' . $args['slide_class'] );
+	?>
+	<div class="<?php echo esc_attr( $slide_class ); ?>">
+		<div class="image-layer governor-image-layer" role="img" aria-label="<?php echo esc_attr( $args['aria_label'] ); ?>" style="background-image:url(<?php echo esc_url( $image_url ); ?>)"></div>
+		<div class="auto-container">
+			<div class="content-box">
+				<?php if ( ! empty( $args['eyebrow'] ) ) : ?>
+					<h6 class="text-white"><i class="flaticon-star text-white"></i><?php echo esc_html( $args['eyebrow'] ); ?></h6>
+				<?php endif; ?>
+				<?php if ( ! empty( $args['title'] ) ) : ?>
+					<h1 class="governor-name"><?php echo esc_html( $args['title'] ); ?></h1>
+				<?php endif; ?>
+				<?php if ( ! empty( $args['description'] ) ) : ?>
+					<p class="governor-title"><?php echo esc_html( $args['description'] ); ?></p>
+				<?php endif; ?>
+			</div>
+		</div>
+	</div>
+	<?php
+}
+
+/**
+ * Renders a hero carousel slide featuring the Governor of Edo State.
+ *
+ * @param string $image_filename Image filename under assets/images/banner/.
+ * @return void
+ */
+function edonewmap_render_governor_hero_slide( $image_filename ) {
+	edonewmap_render_hero_split_slide(
+		array(
+			'image'       => $image_filename,
+			'aria_label'  => 'Sen. Monday Okpebholo, The Governor of Edo State',
+			'title'       => 'Sen. Monday Okpebholo',
+			'description' => 'The Governor of Edo State',
+		)
+	);
+}

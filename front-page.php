@@ -33,6 +33,148 @@ endif;
 <!-- .banner-carousel .slide-item:before {
     
     background: none;} -->
+<style>
+    .banner-carousel .slide-item.governor-slide {
+        height: 600px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        background: radial-gradient(circle at 75% 40%, #0d4b2f 0%, #072c1c 58%, #041d12 100%);
+        overflow: hidden;
+    }
+
+    .banner-carousel .slide-item.governor-slide::before {
+        background: linear-gradient(
+            90deg,
+            rgba(7, 44, 28, 0.96) 0%,
+            rgba(7, 44, 28, 0.88) 40%,
+            rgba(7, 44, 28, 0.28) 72%,
+            rgba(7, 44, 28, 0.08) 100%
+        );
+        opacity: 1;
+        z-index: 2;
+    }
+
+    .banner-carousel .slide-item.governor-slide .governor-image-layer {
+        left: auto;
+        right: 0;
+        top: 0;
+        width: 58%;
+        max-width: 820px;
+        height: 100%;
+        background-position: center 12%;
+        background-size: cover;
+        transform-origin: center 18%;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.7) 18%, #000 38%, #000 100%);
+        mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.7) 18%, #000 38%, #000 100%);
+    }
+
+    .banner-carousel .active .slide-item.governor-slide .governor-image-layer {
+        -webkit-transform: scale(1.06);
+        -ms-transform: scale(1.06);
+        transform: scale(1.06);
+    }
+
+    .banner-carousel .slide-item.governor-slide .auto-container {
+        width: 100%;
+    }
+
+    .banner-carousel .slide-item.governor-slide .content-box {
+        max-width: 660px;
+    }
+
+    .banner-carousel .slide-item.governor-slide .content-box h1.governor-name {
+        font-size: 62px;
+        line-height: 1.12;
+        color: #ffffff;
+        text-shadow: 0px 4px 12px rgba(0, 0, 0, 0.55);
+        margin-bottom: 18px;
+    }
+
+    .banner-carousel .slide-item.governor-slide .content-box p.governor-title {
+        font-size: 24px;
+        line-height: 1.4;
+        font-weight: 600;
+        color: #ffd147;
+        text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.65);
+        padding-left: 16px;
+        border-left: 4px solid #309E5A;
+        margin-bottom: 0;
+    }
+
+    .banner-carousel .slide-item.governor-slide.inspection-slide .governor-image-layer {
+        background-position: center 22%;
+    }
+
+    .banner-carousel .slide-item.governor-slide.inspection-slide .content-box h1.governor-name {
+        font-size: 50px;
+        line-height: 1.15;
+        margin-bottom: 14px;
+    }
+
+    .banner-carousel .slide-item.governor-slide.inspection-slide .content-box p.governor-title {
+        font-size: 17px;
+        line-height: 1.6;
+        font-weight: 400;
+        color: #eef7f2;
+        max-width: 540px;
+    }
+
+    @media (max-width: 991px) {
+        .banner-carousel .slide-item.governor-slide {
+            align-items: flex-end;
+            padding-bottom: 48px;
+        }
+
+        .banner-carousel .slide-item.governor-slide .governor-image-layer {
+            width: 100%;
+            max-width: none;
+            background-position: center 15%;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+
+        .banner-carousel .slide-item.governor-slide::before {
+            background: linear-gradient(
+                to top,
+                rgba(7, 44, 28, 0.95) 0%,
+                rgba(7, 44, 28, 0.72) 45%,
+                rgba(7, 44, 28, 0.15) 100%
+            );
+        }
+    }
+
+    @media (max-width: 767px) {
+        .banner-section.style-one {
+            height: auto !important;
+        }
+
+        .banner-carousel .slide-item.governor-slide {
+            height: 480px;
+            padding-bottom: 36px;
+        }
+
+        .banner-carousel .slide-item.governor-slide .content-box h1.governor-name {
+            font-size: 36px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .banner-carousel .slide-item.governor-slide .content-box p.governor-title {
+            font-size: 18px;
+        }
+
+        .banner-carousel .slide-item.governor-slide.inspection-slide .content-box h1.governor-name {
+            font-size: 30px;
+            line-height: 1.18;
+            margin-bottom: 10px;
+        }
+
+        .banner-carousel .slide-item.governor-slide.inspection-slide .content-box p.governor-title {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    }
 </style>
 <!--background: #252638;-->
 <title>EDO NEWMAP-EIB, Benin</title>
@@ -52,6 +194,19 @@ endif;
                         </div> 
                     </div>
                 </div>
+                <?php edonewmap_render_governor_hero_slide( 'governor-okpebholo-1.jpg' ); ?>
+                <?php
+                edonewmap_render_hero_split_slide(
+                    array(
+                        'image'       => 'inspection-field-1.jpg',
+                        'aria_label'  => 'Governor Sen. Monday Okpebholo speaking with engineers and stakeholders during a flood and erosion site inspection in Edo State',
+                        'eyebrow'     => 'ON-SITE FIELD INSPECTION',
+                        'title'       => 'Flood & Erosion Site Assessment',
+                        'description' => 'Governor Sen. Monday Okpebholo joins engineers, project officials, and stakeholders to assess flood-affected corridors and coordinate rapid drainage solutions.',
+                        'slide_class' => 'inspection-slide',
+                    )
+                );
+                ?>
                 <div class="slide-item">
                     <div class="image-layer" style="background-image:url(<?php echo get_template_directory_uri(); ?>/assets/images/banner/banner-8.jpg)"></div>
                     <div class="auto-container">
@@ -65,6 +220,18 @@ endif;
                         </div> 
                     </div>
                 </div>
+                <?php
+                edonewmap_render_hero_split_slide(
+                    array(
+                        'image'       => 'inspection-field-2.jpg',
+                        'aria_label'  => 'Governor Sen. Monday Okpebholo and engineers inspecting active gully erosion and stormwater remediation works in Edo State',
+                        'eyebrow'     => 'CLIMATE & WATERSHED ACTION',
+                        'title'       => 'Monitoring Remediation Works',
+                        'description' => 'On-the-ground supervision of active gully erosion control and stormwater containment works protecting lives, infrastructure, and local communities.',
+                        'slide_class' => 'inspection-slide',
+                    )
+                );
+                ?>
                 <div class="slide-item">
                     <div class="image-layer" style="background-image:url(<?php echo get_template_directory_uri(); ?>/assets/images/banner/banner-7.jpg)"></div>
                     <div class="auto-container">
@@ -78,6 +245,7 @@ endif;
                         </div> 
                     </div>
                 </div>
+                <?php edonewmap_render_governor_hero_slide( 'governor-okpebholo-2.jpg' ); ?>
             </div>
         </section>
         <!-- banner-section end -->

@@ -13,6 +13,7 @@
 
 <!-- Fav Icon -->
 <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/assets/images/favicon.ico" type="image/x-icon">
+<link rel="sitemap" type="application/xml" title="XML Sitemap" href="<?php echo esc_url( home_url( '/wp-sitemap.xml' ) ); ?>">
 
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;display=swap" rel="stylesheet">

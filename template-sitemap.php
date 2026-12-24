@@ -21,6 +21,7 @@ get_header(); ?>
             <h6><i class="flaticon-star text-success"></i><span>Website Navigation</span><i class="flaticon-star text-success"></i></h6>
             <h2>HTML Sitemap</h2>
             <div class="title-shape"></div>
+            <p class="text-muted mt-3 mb-0 small">Search engine feed: <a href="<?php echo esc_url( home_url( '/wp-sitemap.xml' ) ); ?>" class="text-success font-weight-bold">XML Sitemap (wp-sitemap.xml)</a></p>
         </div>
 
         <div class="row clearfix">
