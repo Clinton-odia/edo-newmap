@@ -228,3 +228,288 @@ function edonewmap_render_governor_hero_slide( $image_filename ) {
 		)
 	);
 }
+
+/**
+ * Returns active (published and non-expired) Notice posts, optionally filtered by priority.
+ *
+ * @param int               $limit      Maximum notices to return, or -1 for all active notices.
+ * @param array<int,string> $priorities Optional priority filter (e.g. array('Urgent', 'Public Notice')).
+ * @return array<int, WP_Post>
+ */
+function edonewmap_get_active_notices( $limit = -1, $priorities = array() ) {
+	$notices = get_posts(
+		array(
+			'post_type'      => 'notice',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'no_found_rows'  => true,
+		)
+	);
+
+	$today  = current_time( 'Y-m-d' );
+	$active = array();
+
+	foreach ( $notices as $notice ) {
+		$expiry_date = get_post_meta( $notice->ID, '_notice_expiry_date', true );
+		if ( ! empty( $expiry_date ) && $expiry_date < $today ) {
+			continue;
+		}
+
+		$priority = get_post_meta( $notice->ID, '_notice_priority', true );
+		if ( empty( $priority ) ) {
+			$priority = 'Normal';
+		}
+
+		if ( ! empty( $priorities ) && ! in_array( $priority, $priorities, true ) ) {
+			continue;
+		}
+
+		$active[] = $notice;
+		if ( $limit > 0 && count( $active ) >= $limit ) {
+			break;
+		}
+	}
+
+	return $active;
+}
+
+/**
+ * Formats a notice date meta value (Y-m-d) into a human-readable date string.
+ *
+ * @param string $raw_date Raw date string stored in post meta.
+ * @return string
+ */
+function edonewmap_format_notice_date( $raw_date ) {
+	if ( empty( $raw_date ) ) {
+		return '';
+	}
+	$timestamp = strtotime( $raw_date );
+	return $timestamp ? date_i18n( 'M j, Y', $timestamp ) : $raw_date;
+}
+
+/**
+ * Renders a Notice & Announcement card for homepage, archive, or single views.
+ *
+ * @param WP_Post              $notice Notice post object.
+ * @param array<string, mixed> $args   Optional display options (`is_single`).
+ * @return void
+ */
+function edonewmap_render_notice_card( $notice, $args = array() ) {
+	$defaults  = array(
+		'is_single' => false,
+	);
+	$args      = wp_parse_args( $args, $defaults );
+	$is_single = ! empty( $args['is_single'] );
+	$notice_id = $notice->ID;
+
+	$priority = get_post_meta( $notice_id, '_notice_priority', true );
+	if ( empty( $priority ) ) {
+		$priority = 'Normal';
+	}
+
+	$category = get_post_meta( $notice_id, '_notice_category', true );
+	if ( empty( $category ) ) {
+		$category = ( 'Public Notice' === $priority ) ? 'Public Notice' : 'Government Announcement';
+	}
+
+	$ref_number  = get_post_meta( $notice_id, '_notice_ref_number', true );
+	$institution = get_post_meta( $notice_id, '_notice_institution', true );
+	if ( empty( $institution ) ) {
+		$institution = 'EDO NEWMAP-EIB';
+	}
+	$department = get_post_meta( $notice_id, '_notice_department', true );
+	if ( empty( $department ) ) {
+		$department = 'Edo State Flood, Erosion & Watershed Management Agency';
+	}
+
+	$doc_link = get_post_meta( $notice_id, '_notice_doc_link', true );
+	$cta_text = get_post_meta( $notice_id, '_notice_cta_text', true );
+	if ( empty( $cta_text ) ) {
+		$cta_text = 'Read Full Announcement';
+	}
+	$custom_cta_url = get_post_meta( $notice_id, '_notice_cta_url', true );
+	$permalink      = get_permalink( $notice_id );
+	$cta_url        = ! empty( $custom_cta_url ) ? $custom_cta_url : $permalink;
+	$cta_external   = ! empty( $custom_cta_url );
+
+	$card_classes = array( 'nm-notice-card' );
+	$pill_classes = array( 'nm-notice-official-pill' );
+	$pill_label   = 'Official Notice';
+	$pill_icon    = 'fas fa-shield-alt';
+
+	if ( 'Urgent' === $priority ) {
+		$card_classes[] = 'nm-notice-card--urgent';
+		$pill_classes[] = 'nm-notice-official-pill--urgent';
+		$pill_label     = 'Urgent Notice';
+		$pill_icon      = 'fas fa-exclamation-circle';
+	} elseif ( 'Public Notice' === $priority ) {
+		$card_classes[] = 'nm-notice-card--public';
+		$pill_classes[] = 'nm-notice-official-pill--public';
+		$pill_label     = 'Public Notice';
+		$pill_icon      = 'fas fa-bullhorn';
+	}
+
+	if ( $is_single ) {
+		$card_classes[] = 'nm-notice-card--single';
+	}
+
+	$meta_definitions = array(
+		'_notice_employment_type' => array(
+			'label' => 'Employment Type',
+			'icon'  => 'fas fa-briefcase',
+			'date'  => false,
+		),
+		'_notice_location'        => array(
+			'label' => 'Location',
+			'icon'  => 'fas fa-map-marker-alt',
+			'date'  => false,
+		),
+		'_notice_opening_date'    => array(
+			'label' => 'Opening Date',
+			'icon'  => 'far fa-calendar-plus',
+			'date'  => true,
+		),
+		'_notice_deadline'        => array(
+			'label' => 'Application Deadline',
+			'icon'  => 'far fa-calendar-times',
+			'date'  => true,
+		),
+		'_notice_vacancies'       => array(
+			'label' => 'Vacancies',
+			'icon'  => 'fas fa-users',
+			'date'  => false,
+		),
+		'_notice_eligibility'     => array(
+			'label' => 'Eligibility',
+			'icon'  => 'fas fa-user-check',
+			'date'  => false,
+		),
+	);
+
+	$meta_items = array();
+	foreach ( $meta_definitions as $meta_key => $meta_cfg ) {
+		$raw_val = get_post_meta( $notice_id, $meta_key, true );
+		if ( empty( $raw_val ) ) {
+			continue;
+		}
+		$meta_items[] = array(
+			'label' => $meta_cfg['label'],
+			'icon'  => $meta_cfg['icon'],
+			'value' => $meta_cfg['date'] ? edonewmap_format_notice_date( $raw_val ) : $raw_val,
+		);
+	}
+
+	$emblem_url    = get_template_directory_uri() . '/assets/images/logo-sidebar2.png';
+	$pub_date      = get_the_date( 'M j, Y', $notice_id );
+	$mod_date      = get_the_modified_date( 'M j, Y', $notice_id );
+	$footer_date   = ( get_the_modified_date( 'Y-m-d', $notice_id ) !== get_the_date( 'Y-m-d', $notice_id ) )
+		? 'Updated ' . $mod_date
+		: 'Published ' . $pub_date;
+	$heading_tag   = $is_single ? 'h2' : 'h3';
+	$raw_excerpt   = has_excerpt( $notice_id ) ? get_the_excerpt( $notice_id ) : wp_strip_all_tags( strip_shortcodes( $notice->post_content ) );
+	$excerpt       = wp_trim_words( $raw_excerpt, 50, '...' );
+	?>
+	<article id="notice-<?php echo esc_attr( $notice_id ); ?>" class="<?php echo esc_attr( implode( ' ', $card_classes ) ); ?>">
+		<header class="nm-notice-header">
+			<div class="nm-notice-brand">
+				<img src="<?php echo esc_url( $emblem_url ); ?>" alt="<?php echo esc_attr( $institution ); ?>" class="nm-notice-emblem" />
+				<div class="nm-notice-org">
+					<div class="nm-notice-institution"><?php echo esc_html( $institution ); ?></div>
+					<div class="nm-notice-department"><?php echo esc_html( $department ); ?></div>
+				</div>
+			</div>
+			<div class="nm-notice-status-wrap">
+				<span class="<?php echo esc_attr( implode( ' ', $pill_classes ) ); ?>">
+					<i class="<?php echo esc_attr( $pill_icon ); ?>" aria-hidden="true"></i>
+					<?php echo esc_html( $pill_label ); ?>
+				</span>
+				<span class="nm-notice-header-date">
+					<i class="far fa-calendar-alt mr-1" aria-hidden="true"></i>
+					<?php echo esc_html( $pub_date ); ?>
+				</span>
+			</div>
+		</header>
+
+		<div class="nm-notice-main">
+			<div class="nm-notice-classification">
+				<span class="nm-notice-category"><?php echo esc_html( $category ); ?></span>
+				<?php if ( ! empty( $ref_number ) ) : ?>
+					<span class="nm-notice-ref">Ref: <?php echo esc_html( $ref_number ); ?></span>
+				<?php endif; ?>
+			</div>
+
+			<?php if ( has_post_thumbnail( $notice_id ) ) : ?>
+				<figure class="nm-notice-media">
+					<?php if ( ! $is_single ) : ?>
+						<a href="<?php echo esc_url( $cta_url ); ?>"<?php echo $cta_external ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+							<?php echo get_the_post_thumbnail( $notice_id, 'large' ); ?>
+						</a>
+					<?php else : ?>
+						<?php echo get_the_post_thumbnail( $notice_id, 'large' ); ?>
+					<?php endif; ?>
+				</figure>
+			<?php endif; ?>
+
+			<<?php echo tag_escape( $heading_tag ); ?> class="nm-notice-title">
+				<?php if ( ! $is_single ) : ?>
+					<a href="<?php echo esc_url( $permalink ); ?>"><?php echo esc_html( get_the_title( $notice_id ) ); ?></a>
+				<?php else : ?>
+					<?php echo esc_html( get_the_title( $notice_id ) ); ?>
+				<?php endif; ?>
+			</<?php echo tag_escape( $heading_tag ); ?>>
+
+			<?php if ( $is_single ) : ?>
+				<div class="nm-notice-content">
+					<?php echo wp_kses_post( apply_filters( 'the_content', $notice->post_content ) ); ?>
+				</div>
+			<?php elseif ( ! empty( $excerpt ) ) : ?>
+				<div class="nm-notice-excerpt">
+					<p><?php echo esc_html( $excerpt ); ?></p>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $meta_items ) ) : ?>
+				<div class="nm-notice-meta-grid" aria-label="Announcement details">
+					<?php foreach ( $meta_items as $meta_item ) : ?>
+						<div class="nm-notice-meta-item">
+							<div class="nm-notice-meta-label">
+								<i class="<?php echo esc_attr( $meta_item['icon'] ); ?>" aria-hidden="true"></i>
+								<span><?php echo esc_html( $meta_item['label'] ); ?></span>
+							</div>
+							<div class="nm-notice-meta-value"><?php echo esc_html( $meta_item['value'] ); ?></div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+
+		<footer class="nm-notice-footer">
+			<div class="nm-notice-footer-meta">
+				<span><i class="fas fa-landmark" aria-hidden="true"></i> <?php echo esc_html( $institution ); ?></span>
+				<span><i class="far fa-clock" aria-hidden="true"></i> <?php echo esc_html( $footer_date ); ?></span>
+				<?php if ( ! empty( $doc_link ) ) : ?>
+					<span class="nm-notice-attachment-flag"><i class="fas fa-paperclip" aria-hidden="true"></i> Document Attached</span>
+				<?php endif; ?>
+			</div>
+			<?php if ( ! $is_single || ! empty( $custom_cta_url ) || ! empty( $doc_link ) ) : ?>
+				<div class="nm-notice-actions">
+					<?php if ( ! $is_single || ! empty( $custom_cta_url ) ) : ?>
+						<a href="<?php echo esc_url( $cta_url ); ?>" class="nm-notice-btn nm-notice-btn--primary"<?php echo $cta_external ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+							<span><?php echo esc_html( $cta_text ); ?></span>
+							<i class="fas fa-arrow-right" aria-hidden="true"></i>
+						</a>
+					<?php endif; ?>
+					<?php if ( ! empty( $doc_link ) ) : ?>
+						<a href="<?php echo esc_url( $doc_link ); ?>" target="_blank" rel="noopener noreferrer" class="nm-notice-btn nm-notice-btn--secondary">
+							<i class="fas fa-download" aria-hidden="true"></i>
+							<span>Download Notice</span>
+						</a>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+		</footer>
+	</article>
+	<?php
+}

@@ -165,7 +165,7 @@
     }
 
     .scroll-top.open {
-        bottom: 95px;
+        bottom: 140px;
     }
 
     @media (max-width: 767px) {
@@ -181,7 +181,7 @@
         }
 
         .scroll-top.open {
-            bottom: 90px;
+            bottom: 125px;
             right: 18px;
         }
     }

@@ -1,35 +1,19 @@
 <?php get_header(); ?>
 
 <?php
-// Query for Urgent or Public Notices
-$urgent_notice_query = new WP_Query(array(
-    'post_type'      => 'notice',
-    'posts_per_page' => 1,
-    'meta_query'     => array(
-        array(
-            'key'     => '_notice_priority',
-            'value'   => array('Urgent', 'Public Notice'),
-            'compare' => 'IN'
-        )
-    )
-));
-
-if ($urgent_notice_query->have_posts()) :
-    while ($urgent_notice_query->have_posts()) : $urgent_notice_query->the_post();
+// Top Urgent / Public Notice alert bar (hidden automatically when none are active)
+$urgent_notices = edonewmap_get_active_notices( 1, array( 'Urgent', 'Public Notice' ) );
+foreach ( $urgent_notices as $urgent_notice ) :
 ?>
 <div class="bg-danger text-white py-2 px-3 alert-dismissible fade show m-0 text-center position-relative" style="z-index: 1000;" role="alert">
     <div class="auto-container d-flex justify-content-between align-items-center">
         <span class="small font-weight-bold text-uppercase">
-            <i class="fas fa-exclamation-triangle mr-2"></i> <strong>ANNOUNCEMENT:</strong> <?php the_title(); ?>
+            <i class="fas fa-exclamation-triangle mr-2"></i> <strong>ANNOUNCEMENT:</strong> <?php echo esc_html( get_the_title( $urgent_notice->ID ) ); ?>
         </span>
-        <a href="<?php the_permalink(); ?>" class="btn btn-sm btn-light text-danger font-weight-bold ml-3 py-0">View Notice</a>
+        <a href="<?php echo esc_url( get_permalink( $urgent_notice->ID ) ); ?>" class="btn btn-sm btn-light text-danger font-weight-bold ml-3 py-0">View Notice</a>
     </div>
 </div>
-<?php
-    endwhile;
-    wp_reset_postdata();
-endif;
-?>
+<?php endforeach; ?>
 <!-- .banner-carousel .slide-item:before {
     
     background: none;} -->
@@ -633,6 +617,37 @@ endif;
         </div>
     </div>
 </section>
+
+<?php
+$home_notices = edonewmap_get_active_notices( 4 );
+if ( ! empty( $home_notices ) ) :
+    $notices_archive_url = get_post_type_archive_link( 'notice' );
+    if ( empty( $notices_archive_url ) ) {
+        $notices_archive_url = site_url( '/notices' );
+    }
+    $home_stack_class = ( 1 === count( $home_notices ) ) ? 'nm-notices-stack nm-notices-stack--single' : 'nm-notices-stack';
+?>
+<!-- Notices & Announcements Section (rendered only when active notices exist) -->
+<section class="notices-section nm-notices-section sec-pad">
+    <div class="auto-container">
+        <div class="sec-title centred">
+            <h6><i class="flaticon-star text-success"></i><span>Public Information</span><i class="flaticon-star text-success"></i></h6>
+            <h2>Notices &amp; Official Announcements</h2>
+            <div class="title-shape"></div>
+        </div>
+        <div class="<?php echo esc_attr( $home_stack_class ); ?> mt-5">
+            <?php
+            foreach ( $home_notices as $home_notice ) {
+                edonewmap_render_notice_card( $home_notice );
+            }
+            ?>
+        </div>
+        <div class="text-center mt-5">
+            <a href="<?php echo esc_url( $notices_archive_url ); ?>" class="btn btn-success btn-lg px-4 py-2">View All Notices</a>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 <!-- Partners & Stakeholders Section (TOR §4B) -->
 <section class="clients-section bg-light py-5 border-top">

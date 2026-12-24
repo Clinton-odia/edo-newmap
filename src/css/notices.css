@@ -1,0 +1,478 @@
+/**
+ * EDO NEWMAP-EIB Government Notice & Announcement Card Styles
+ * Flows with the theme palette (#076a3c, #309E5A, #252638, #c8963e)
+ */
+
+.nm-notices-section {
+    background-color: #f7faf8;
+    border-top: 1px solid #e5ece7;
+}
+
+.nm-notices-stack {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+.nm-notices-stack--single {
+    max-width: 920px;
+    grid-template-columns: 1fr;
+}
+
+.nm-notice-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #dce5df;
+    border-top: 4px solid #076a3c;
+    border-radius: 10px;
+    padding: 26px 28px;
+    box-shadow: 0 6px 24px rgba(18, 61, 50, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+    text-align: left;
+}
+
+.nm-notice-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(7, 106, 60, 0.11), 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.nm-notice-card--single {
+    padding: 32px 36px;
+}
+
+.nm-notice-card--single:hover {
+    transform: none;
+}
+
+.nm-notice-card--urgent {
+    border-top-color: #b91c1c;
+}
+
+.nm-notice-card--public {
+    border-top-color: #c8963e;
+}
+
+/* A. Institutional Header */
+.nm-notice-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: -26px -28px 22px -28px;
+    padding: 16px 28px;
+    background: #f4f8f5;
+    border-bottom: 1px solid #e2ebe5;
+}
+
+.nm-notice-card--single .nm-notice-header {
+    margin: -32px -36px 24px -36px;
+    padding: 18px 36px;
+}
+
+.nm-notice-main {
+    flex: 1 1 auto;
+    margin-bottom: 22px;
+}
+
+.nm-notice-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.nm-notice-emblem {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #cfe0d5;
+    padding: 3px;
+    object-fit: contain;
+}
+
+.nm-notice-org {
+    min-width: 0;
+}
+
+.nm-notice-institution {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #076a3c;
+    letter-spacing: 0.01em;
+}
+
+.nm-notice-department {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #4f5d55;
+    margin-top: 2px;
+}
+
+.nm-notice-status-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nm-notice-official-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: #e8f3ec;
+    color: #076a3c;
+    border: 1px solid #c7e0cf;
+}
+
+.nm-notice-official-pill--urgent {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.nm-notice-official-pill--public {
+    background: #fdf8eb;
+    color: #926619;
+    border-color: #edd7a1;
+}
+
+.nm-notice-header-date {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    color: #526058;
+    font-weight: 500;
+}
+
+/* B. Classification & Reference */
+.nm-notice-classification {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-bottom: 16px;
+}
+
+.nm-notice-category {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 4px;
+    background: #076a3c;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nm-notice-card--urgent .nm-notice-category {
+    background: #b91c1c;
+}
+
+.nm-notice-card--public .nm-notice-category {
+    background: #174F3D;
+    border-left: 3px solid #c8963e;
+}
+
+.nm-notice-ref {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #4f5d55;
+    background: #f3f6f4;
+    border: 1px solid #e1e8e4;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* C. Main Announcement */
+.nm-notice-media {
+    margin-bottom: 22px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e3ebe6;
+    background: #f4f7f5;
+}
+
+.nm-notice-media img {
+    display: block;
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.nm-notice-title {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 23px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+    color: #252638 !important;
+    margin: 0 0 12px 0 !important;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.nm-notice-card--single .nm-notice-title {
+    font-size: 28px !important;
+    line-height: 1.28 !important;
+    margin-bottom: 14px !important;
+}
+
+.nm-notice-title a {
+    color: #252638;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nm-notice-title a:hover {
+    color: #076a3c;
+}
+
+.nm-notice-excerpt,
+.nm-notice-content {
+    font-family: 'Merriweather Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #4a5568;
+}
+
+.nm-notice-excerpt p,
+.nm-notice-content p {
+    font-family: 'Merriweather Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #4a5568;
+    margin-bottom: 14px;
+}
+
+.nm-notice-excerpt p:last-child,
+.nm-notice-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* D. Metadata Grid */
+.nm-notice-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.nm-notice-meta-item {
+    background: #f6f9f7;
+    border: 1px solid #e2ebe5;
+    border-left: 3px solid #309E5A;
+    border-radius: 6px;
+    padding: 13px 16px;
+}
+
+.nm-notice-meta-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #526058;
+    margin-bottom: 4px;
+}
+
+.nm-notice-meta-label i {
+    color: #076a3c;
+    font-size: 13px;
+}
+
+.nm-notice-meta-value {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1e293b;
+    overflow-wrap: break-word;
+}
+
+/* E & F. Footer & Call to Action */
+.nm-notice-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #e4ece7;
+}
+
+.nm-notice-footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #526058;
+}
+
+.nm-notice-footer-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nm-notice-footer-meta i {
+    color: #076a3c;
+}
+
+.nm-notice-attachment-flag {
+    color: #076a3c;
+    font-weight: 600;
+}
+
+.nm-notice-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nm-notice-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.nm-notice-btn--primary {
+    background: #076a3c;
+    color: #ffffff !important;
+    border: 1.5px solid #076a3c;
+}
+
+.nm-notice-btn--primary:hover {
+    background: #054d2b;
+    border-color: #054d2b;
+    color: #ffffff !important;
+}
+
+.nm-notice-btn--secondary {
+    background: #ffffff;
+    color: #076a3c !important;
+    border: 1.5px solid #076a3c;
+}
+
+.nm-notice-btn--secondary:hover {
+    background: #eaf4ed;
+    color: #054d2b !important;
+    border-color: #054d2b;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+    .nm-notices-stack {
+        grid-template-columns: 1fr;
+    }
+
+    .nm-notice-card,
+    .nm-notice-card--single {
+        padding: 26px 26px;
+    }
+
+    .nm-notice-header,
+    .nm-notice-card--single .nm-notice-header {
+        margin: -26px -26px 20px -26px;
+        padding: 16px 26px;
+    }
+
+    .nm-notice-title,
+    .nm-notice-card--single .nm-notice-title {
+        font-size: 24px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .nm-notice-card,
+    .nm-notice-card--single {
+        padding: 20px 18px;
+        border-radius: 8px;
+    }
+
+    .nm-notice-header,
+    .nm-notice-card--single .nm-notice-header {
+        margin: -20px -18px 18px -18px;
+        padding: 14px 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .nm-notice-emblem {
+        width: 42px;
+        height: 42px;
+    }
+
+    .nm-notice-title {
+        font-size: 21px !important;
+        line-height: 1.3 !important;
+    }
+
+    .nm-notice-excerpt,
+    .nm-notice-content,
+    .nm-notice-excerpt p,
+    .nm-notice-content p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .nm-notice-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nm-notice-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nm-notice-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .nm-notice-btn {
+        width: 100%;
+    }
+}
