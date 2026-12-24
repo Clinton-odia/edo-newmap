@@ -65,7 +65,7 @@ get_header(); ?>
                         </div>
                         <div id="faqCollapseTwo" class="collapse" aria-labelledby="faqHeadingTwo" data-parent="#newmapFaqAccordion">
                             <div class="card-body text-muted leading-relaxed">
-                                Communities can submit reports directly through our Contact Us page form, send an email to edonewmapeib@gmail.com, or reach out to their designated local catchment committee representatives.
+                                Communities can submit reports directly through our Contact Us page form, send an email to <a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>" class="text-success"><?php echo esc_html( edonewmap_get_official_email() ); ?></a>, or reach out to their designated local catchment committee representatives.
                             </div>
                         </div>
                     </div>

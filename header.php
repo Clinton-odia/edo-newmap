@@ -189,15 +189,12 @@
                                     <ul>
                                         <li>5th Floor, Block D, Secretariat Complex, Sapele Road,Benin City, Edo State, Nigeria.</li>
                                         <li>+2348173150000, +2348173750000</li>
-                                        <li>edonewmapeib@gmail.com</li>
+                                        <li><a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>"><?php echo esc_html( edonewmap_get_official_email() ); ?></a></li>
                                     </ul>
                                 </div>
-                                <!--<ul class="social-box">
-                                    <li class="facebook"><a href="#" class="fab fa-facebook-f"></a></li>
-                                    <li class="twitter"><a href="#" class="fab fa-twitter"></a></li>
-                                    <li class="linkedin"><a href="#" class="fab fa-linkedin-in"></a></li>
-                                    <li class="instagram"><a href="#" class="fab fa-instagram"></a></li>
-                                </ul>-->
+                                <ul class="social-box">
+                                    <?php edonewmap_render_social_links(); ?>
+                                </ul>
                             </div>
                         </div>
                     </div>
@@ -214,7 +211,7 @@
                 <div class="auto-container">
                     <div class="top-inner clearfix">
                         <div class="left-column pull-left clearfix">
-                            <div class="weathre-box"><i class="flaticon-sunny-day-or-sun-weather text-white"></i>Email: edonewmapeib@gmail.com |</div>
+                            <div class="weathre-box"><i class="flaticon-sunny-day-or-sun-weather text-white"></i>Email: <?php echo esc_html( edonewmap_get_official_email() ); ?> |</div>
                             <!--<ul class="links-box clearfix">
                                 <li><a href="index.html">In my area</a></li>
                                 <li><a href="index.html">Faq’s</a></li>
@@ -228,11 +225,7 @@
                                 <!--<li><i class="flaticon-fast text-white"></i><a href="index.html">Today: 09.00 to 18.45</a></li>-->
                             </ul>
                             <ul class="social-links clearfix">
-                                <li><a href="https://x.com/edonewmap_eib"><span class="fab fa-twitter"></span></a></li>
-                        <li><a href="https://www.facebook.com/profile.php?id=61576501017541"><span class="fab fa-facebook-square"></span></a></li>
-                        <!-- <li><a href="#"><span class="fab fa-pinterest-p"></span></a></li> -->
-                        <li><a href="https://www.instagram.com/edonewmap_eib"><span class="fab fa-instagram"></span></a></li>
-                        <li><a href="#"><span class="fab fa-youtube"></span></a></li>
+                                <?php edonewmap_render_social_links( array( 'facebook_icon' => 'fab fa-facebook-square' ) ); ?>
                             </ul>
                         </div>
                     </div>
@@ -334,7 +327,7 @@
                                             <ul> 
                                                <li><a href="<?php echo site_url('/hr'); ?>">HR./Administration /Project Secretary</a></li>
                                                 <li><a href="<?php echo site_url('/safeguards'); ?>">Safeguards</a></li>
-                                                <li><a href="<?php echo site_url('/fiduciary'); ?>" ></a>fiduciary Directorate</a></li>
+                                                <li><a href="<?php echo site_url('/fiduciary'); ?>">Fiduciary Directorate</a></li>
                                                 <li><a href="<?php echo site_url('/remediation'); ?>">Remediation/ Adaptive/Mitigation</a></li>
                                                 <li><a href="<?php echo site_url('/Engineering'); ?>">Engineering Operations</a></li>
                                                 <li><a href="<?php echo site_url('/legal'); ?>">Legal &amp; Communication</a></li>
@@ -446,16 +439,12 @@
                     <ul>
                         <li>Chicago 12, Melborne City, USA</li>
                         <li><a href="tel:+8801682648101">+88 01682648101</a></li>
-                        <li><a href="mailto:info@example.com">info@example.com</a></li>
+                        <li><a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>"><?php echo esc_html( edonewmap_get_official_email() ); ?></a></li>
                     </ul>
                 </div>
                 <div class="social-links">
                     <ul class="clearfix">
-                        <li><a href="https://x.com/edonewmap_eib"><span class="fab fa-twitter"></span></a></li>
-                        <li><a href="https://www.facebook.com/profile.php?id=61576501017541"><span class="fab fa-facebook-square"></span></a></li>
-                        <!-- <li><a href="#"><span class="fab fa-pinterest-p"></span></a></li> -->
-                        <li><a href="https://www.instagram.com/edonewmap_eib"><span class="fab fa-instagram"></span></a></li>
-                        <li><a href="#"><span class="fab fa-youtube"></span></a></li>
+                        <?php edonewmap_render_social_links( array( 'facebook_icon' => 'fab fa-facebook-square' ) ); ?>
                     </ul>
                 </div>
             </nav>

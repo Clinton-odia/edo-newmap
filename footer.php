@@ -24,6 +24,12 @@
                         <div class="widget-content">
                             <p>Edo NEWMAP-EIB is the European Investment Bank-Assisted Nigeria Climate Adaptation -
                                 Erosion and Watershed Project aimed at reducing land degradation</p>
+                            <div class="footer-social-wrap">
+                                <h5>Follow Us</h5>
+                                <ul class="footer-social-links clearfix">
+                                    <?php edonewmap_render_social_links(); ?>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -77,7 +83,7 @@
                                 </li>
                                 <li>
                                     <h5>Email</h5>
-                                    <p>edonewmapeib@gmail.com</p>
+                                    <p><a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>"><?php echo esc_html( edonewmap_get_official_email() ); ?></a></p>
                                 </li>
                             </ul>
                         </div>
@@ -166,6 +172,48 @@
             padding: 14px;
             border-radius: 50%;
         }
+    }
+
+    .footer-social-wrap {
+        margin-top: 22px;
+    }
+
+    .footer-social-wrap h5 {
+        font-size: 16px;
+        line-height: 24px;
+        color: #ffffff;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .footer-social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .footer-social-links li a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        font-size: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .footer-social-links li a:hover {
+        background-color: #309E5A;
+        border-color: #309E5A;
+        color: #ffffff;
+        transform: translateY(-2px);
     }
 </style>
 

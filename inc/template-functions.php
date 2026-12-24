@@ -35,3 +35,87 @@ function _s_pingback_header() {
 	}
 }
 add_action( 'wp_head', '_s_pingback_header' );
+
+/**
+ * Returns the official contact email address for EDO NEWMAP-EIB.
+ *
+ * @return string
+ */
+function edonewmap_get_official_email() {
+	return 'Info@edonewmapeib.com';
+}
+
+/**
+ * Returns the official EDO NEWMAP-EIB social media profiles.
+ *
+ * @return array<int, array<string, string>>
+ */
+function edonewmap_get_social_links() {
+	return array(
+		array(
+			'slug'  => 'facebook',
+			'label' => 'Facebook',
+			'url'   => 'https://www.facebook.com/profile.php?id=61575561875870',
+			'icon'  => 'fab fa-facebook-f',
+		),
+		array(
+			'slug'  => 'instagram',
+			'label' => 'Instagram',
+			'url'   => 'https://www.instagram.com/edonewmap_eib',
+			'icon'  => 'fab fa-instagram',
+		),
+		array(
+			'slug'  => 'x',
+			'label' => 'X (Twitter)',
+			'url'   => 'https://x.com/edonewmap_eib',
+			'icon'  => 'x-svg',
+		),
+	);
+}
+
+/**
+ * Renders the icon markup for a social media platform.
+ *
+ * @param string $icon Icon identifier or Font Awesome class list.
+ * @return void
+ */
+function edonewmap_render_social_icon( $icon ) {
+	if ( 'x-svg' === $icon ) {
+		echo '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.125em;"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>';
+		return;
+	}
+
+	echo '<i class="' . esc_attr( $icon ) . '" aria-hidden="true"></i>';
+}
+
+/**
+ * Renders official social media links consistently across header, sidebar, mobile menu, contact page, and footer.
+ *
+ * @param array<string, string> $args Optional rendering arguments (`wrapper`, `link_class`, `facebook_icon`).
+ * @return void
+ */
+function edonewmap_render_social_links( $args = array() ) {
+	$defaults = array(
+		'wrapper'       => 'li',
+		'link_class'    => '',
+		'facebook_icon' => 'fab fa-facebook-f',
+	);
+	$args     = wp_parse_args( $args, $defaults );
+
+	foreach ( edonewmap_get_social_links() as $item ) {
+		$icon       = ( 'facebook' === $item['slug'] ) ? $args['facebook_icon'] : $item['icon'];
+		$class_attr = ! empty( $args['link_class'] ) ? ' class="' . esc_attr( $args['link_class'] ) . '"' : '';
+
+		if ( 'li' === $args['wrapper'] ) {
+			echo '<li class="' . esc_attr( $item['slug'] ) . '">';
+		}
+
+		echo '<a href="' . esc_url( $item['url'] ) . '"' . $class_attr . ' target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $item['label'] ) . '" title="' . esc_attr( $item['label'] ) . '">';
+		edonewmap_render_social_icon( $icon );
+		echo '</a>';
+
+		if ( 'li' === $args['wrapper'] ) {
+			echo '</li>';
+		}
+	}
+}
