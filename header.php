@@ -13,10 +13,48 @@
 
 <!-- Fav Icon -->
 <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/assets/images/favicon.ico" type="image/x-icon">
+<link rel="sitemap" type="application/xml" title="XML Sitemap" href="<?php echo esc_url( home_url( '/wp-sitemap.xml' ) ); ?>">
 
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&amp;display=swap" rel="stylesheet">
+
+<style>
+/* Compact & Sleek Page Title Hero Banner */
+.page-title {
+  position: relative !important;
+  width: 100% !important;
+  padding: 45px 0px 35px 0px !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.page-title .title {
+  position: relative !important;
+  display: block !important;
+  margin-bottom: 0px !important;
+}
+
+.page-title .title h1 {
+  font-size: 32px !important;
+  line-height: 42px !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+@media (max-width: 767px) {
+  .page-title {
+    padding: 30px 0px 20px 0px !important;
+  }
+  .page-title .title h1 {
+    font-size: 24px !important;
+    line-height: 32px !important;
+  }
+}
+</style>
 
 <?php wp_head(); ?>
 </head>
@@ -151,16 +189,13 @@
                                     <h4>Contact Info</h4>
                                     <ul>
                                         <li>5th Floor, Block D, Secretariat Complex, Sapele Road,Benin City, Edo State, Nigeria.</li>
-                                        <li>+2348173150000, +2348173750000</li>
-                                        <li>edonewmapeib@gmail.com</li>
+                                        <li><?php edonewmap_render_phone_links(); ?></li>
+                                        <li><a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>"><?php echo esc_html( edonewmap_get_official_email() ); ?></a></li>
                                     </ul>
                                 </div>
-                                <!--<ul class="social-box">
-                                    <li class="facebook"><a href="#" class="fab fa-facebook-f"></a></li>
-                                    <li class="twitter"><a href="#" class="fab fa-twitter"></a></li>
-                                    <li class="linkedin"><a href="#" class="fab fa-linkedin-in"></a></li>
-                                    <li class="instagram"><a href="#" class="fab fa-instagram"></a></li>
-                                </ul>-->
+                                <ul class="social-box">
+                                    <?php edonewmap_render_social_links(); ?>
+                                </ul>
                             </div>
                         </div>
                     </div>
@@ -177,7 +212,7 @@
                 <div class="auto-container">
                     <div class="top-inner clearfix">
                         <div class="left-column pull-left clearfix">
-                            <div class="weathre-box"><i class="flaticon-sunny-day-or-sun-weather text-white"></i>Email: edonewmapeib@gmail.com |</div>
+                            <div class="weathre-box"><i class="flaticon-sunny-day-or-sun-weather text-white"></i>Email: <?php echo esc_html( edonewmap_get_official_email() ); ?> |</div>
                             <!--<ul class="links-box clearfix">
                                 <li><a href="index.html">In my area</a></li>
                                 <li><a href="index.html">Faq’s</a></li>
@@ -186,16 +221,11 @@
                         </div>
                         <div class="right-column pull-right clearfix">
                             <ul class="info-list clearfix">
-                                <li><i class="flaticon-phone-with-wire text-white"></i>+2348173150000, +2348173750000 
-</li>
+                                <li><i class="flaticon-phone-with-wire text-white"></i><?php echo esc_html( edonewmap_get_official_phones_text() ); ?></li>
                                 <!--<li><i class="flaticon-fast text-white"></i><a href="index.html">Today: 09.00 to 18.45</a></li>-->
                             </ul>
                             <ul class="social-links clearfix">
-                                <li><a href="https://x.com/edonewmap_eib"><span class="fab fa-twitter"></span></a></li>
-                        <li><a href="https://www.facebook.com/profile.php?id=61576501017541"><span class="fab fa-facebook-square"></span></a></li>
-                        <!-- <li><a href="#"><span class="fab fa-pinterest-p"></span></a></li> -->
-                        <li><a href="https://www.instagram.com/edonewmap_eib"><span class="fab fa-instagram"></span></a></li>
-                        <li><a href="#"><span class="fab fa-youtube"></span></a></li>
+                                <?php edonewmap_render_social_links( array( 'facebook_icon' => 'fab fa-facebook-square' ) ); ?>
                             </ul>
                         </div>
                     </div>
@@ -297,7 +327,7 @@
                                             <ul> 
                                                <li><a href="<?php echo site_url('/hr'); ?>">HR./Administration /Project Secretary</a></li>
                                                 <li><a href="<?php echo site_url('/safeguards'); ?>">Safeguards</a></li>
-                                                <li><a href="<?php echo site_url('/fiduciary'); ?>" ></a>fiduciary Directorate</a></li>
+                                                <li><a href="<?php echo site_url('/fiduciary'); ?>">Fiduciary Directorate</a></li>
                                                 <li><a href="<?php echo site_url('/remediation'); ?>">Remediation/ Adaptive/Mitigation</a></li>
                                                 <li><a href="<?php echo site_url('/Engineering'); ?>">Engineering Operations</a></li>
                                                 <li><a href="<?php echo site_url('/legal'); ?>">Legal &amp; Communication</a></li>
@@ -408,17 +438,13 @@
                     <h4>Contact Info</h4>
                     <ul>
                         <li>Chicago 12, Melborne City, USA</li>
-                        <li><a href="tel:+8801682648101">+88 01682648101</a></li>
-                        <li><a href="mailto:info@example.com">info@example.com</a></li>
+                        <li><?php edonewmap_render_phone_links(); ?></li>
+                        <li><a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>"><?php echo esc_html( edonewmap_get_official_email() ); ?></a></li>
                     </ul>
                 </div>
                 <div class="social-links">
                     <ul class="clearfix">
-                        <li><a href="https://x.com/edonewmap_eib"><span class="fab fa-twitter"></span></a></li>
-                        <li><a href="https://www.facebook.com/profile.php?id=61576501017541"><span class="fab fa-facebook-square"></span></a></li>
-                        <!-- <li><a href="#"><span class="fab fa-pinterest-p"></span></a></li> -->
-                        <li><a href="https://www.instagram.com/edonewmap_eib"><span class="fab fa-instagram"></span></a></li>
-                        <li><a href="#"><span class="fab fa-youtube"></span></a></li>
+                        <?php edonewmap_render_social_links( array( 'facebook_icon' => 'fab fa-facebook-square' ) ); ?>
                     </ul>
                 </div>
             </nav>

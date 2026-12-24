@@ -1,38 +1,164 @@
 <?php get_header(); ?>
 
 <?php
-// Query for Urgent or Public Notices
-$urgent_notice_query = new WP_Query(array(
-    'post_type'      => 'notice',
-    'posts_per_page' => 1,
-    'meta_query'     => array(
-        array(
-            'key'     => '_notice_priority',
-            'value'   => array('Urgent', 'Public Notice'),
-            'compare' => 'IN'
-        )
-    )
-));
-
-if ($urgent_notice_query->have_posts()) :
-    while ($urgent_notice_query->have_posts()) : $urgent_notice_query->the_post();
+// Top Urgent / Public Notice alert bar (hidden automatically when none are active)
+$urgent_notices = edonewmap_get_active_notices( 1, array( 'Urgent', 'Public Notice' ) );
+foreach ( $urgent_notices as $urgent_notice ) :
 ?>
 <div class="bg-danger text-white py-2 px-3 alert-dismissible fade show m-0 text-center position-relative" style="z-index: 1000;" role="alert">
     <div class="auto-container d-flex justify-content-between align-items-center">
         <span class="small font-weight-bold text-uppercase">
-            <i class="fas fa-exclamation-triangle mr-2"></i> <strong>ANNOUNCEMENT:</strong> <?php the_title(); ?>
+            <i class="fas fa-exclamation-triangle mr-2"></i> <strong>ANNOUNCEMENT:</strong> <?php echo esc_html( get_the_title( $urgent_notice->ID ) ); ?>
         </span>
-        <a href="<?php the_permalink(); ?>" class="btn btn-sm btn-light text-danger font-weight-bold ml-3 py-0">View Notice</a>
+        <a href="<?php echo esc_url( get_permalink( $urgent_notice->ID ) ); ?>" class="btn btn-sm btn-light text-danger font-weight-bold ml-3 py-0">View Notice</a>
     </div>
 </div>
-<?php
-    endwhile;
-    wp_reset_postdata();
-endif;
-?>
+<?php endforeach; ?>
 <!-- .banner-carousel .slide-item:before {
     
     background: none;} -->
+<style>
+    .banner-carousel .slide-item.governor-slide {
+        height: 600px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        background: radial-gradient(circle at 75% 40%, #0d4b2f 0%, #072c1c 58%, #041d12 100%);
+        overflow: hidden;
+    }
+
+    .banner-carousel .slide-item.governor-slide::before {
+        background: linear-gradient(
+            90deg,
+            rgba(7, 44, 28, 0.96) 0%,
+            rgba(7, 44, 28, 0.88) 40%,
+            rgba(7, 44, 28, 0.28) 72%,
+            rgba(7, 44, 28, 0.08) 100%
+        );
+        opacity: 1;
+        z-index: 2;
+    }
+
+    .banner-carousel .slide-item.governor-slide .governor-image-layer {
+        left: auto;
+        right: 0;
+        top: 0;
+        width: 58%;
+        max-width: 820px;
+        height: 100%;
+        background-position: center 12%;
+        background-size: cover;
+        transform-origin: center 18%;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.7) 18%, #000 38%, #000 100%);
+        mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.7) 18%, #000 38%, #000 100%);
+    }
+
+    .banner-carousel .active .slide-item.governor-slide .governor-image-layer {
+        -webkit-transform: scale(1.06);
+        -ms-transform: scale(1.06);
+        transform: scale(1.06);
+    }
+
+    .banner-carousel .slide-item.governor-slide .auto-container {
+        width: 100%;
+    }
+
+    .banner-carousel .slide-item.governor-slide .content-box {
+        max-width: 660px;
+    }
+
+    .banner-carousel .slide-item.governor-slide .content-box h1.governor-name {
+        font-size: 62px;
+        line-height: 1.12;
+        color: #ffffff;
+        text-shadow: 0px 4px 12px rgba(0, 0, 0, 0.55);
+        margin-bottom: 18px;
+    }
+
+    .banner-carousel .slide-item.governor-slide .content-box p.governor-title {
+        font-size: 24px;
+        line-height: 1.4;
+        font-weight: 600;
+        color: #ffd147;
+        text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.65);
+        padding-left: 16px;
+        border-left: 4px solid #309E5A;
+        margin-bottom: 0;
+    }
+
+    .banner-carousel .slide-item.governor-slide.inspection-slide .governor-image-layer {
+        background-position: center 22%;
+    }
+
+    .banner-carousel .slide-item.governor-slide.inspection-slide .content-box h1.governor-name {
+        font-size: 50px;
+        line-height: 1.15;
+        margin-bottom: 14px;
+    }
+
+    .banner-carousel .slide-item.governor-slide.inspection-slide .content-box p.governor-title {
+        font-size: 17px;
+        line-height: 1.6;
+        font-weight: 400;
+        color: #eef7f2;
+        max-width: 540px;
+    }
+
+    @media (max-width: 991px) {
+        .banner-carousel .slide-item.governor-slide {
+            align-items: flex-end;
+            padding-bottom: 48px;
+        }
+
+        .banner-carousel .slide-item.governor-slide .governor-image-layer {
+            width: 100%;
+            max-width: none;
+            background-position: center 15%;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+
+        .banner-carousel .slide-item.governor-slide::before {
+            background: linear-gradient(
+                to top,
+                rgba(7, 44, 28, 0.95) 0%,
+                rgba(7, 44, 28, 0.72) 45%,
+                rgba(7, 44, 28, 0.15) 100%
+            );
+        }
+    }
+
+    @media (max-width: 767px) {
+        .banner-section.style-one {
+            height: auto !important;
+        }
+
+        .banner-carousel .slide-item.governor-slide {
+            height: 480px;
+            padding-bottom: 36px;
+        }
+
+        .banner-carousel .slide-item.governor-slide .content-box h1.governor-name {
+            font-size: 36px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .banner-carousel .slide-item.governor-slide .content-box p.governor-title {
+            font-size: 18px;
+        }
+
+        .banner-carousel .slide-item.governor-slide.inspection-slide .content-box h1.governor-name {
+            font-size: 30px;
+            line-height: 1.18;
+            margin-bottom: 10px;
+        }
+
+        .banner-carousel .slide-item.governor-slide.inspection-slide .content-box p.governor-title {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    }
 </style>
 <!--background: #252638;-->
 <title>EDO NEWMAP-EIB, Benin</title>
@@ -52,6 +178,19 @@ endif;
                         </div> 
                     </div>
                 </div>
+                <?php edonewmap_render_governor_hero_slide( 'governor-okpebholo-1.jpg' ); ?>
+                <?php
+                edonewmap_render_hero_split_slide(
+                    array(
+                        'image'       => 'inspection-field-1.jpg',
+                        'aria_label'  => 'Governor Sen. Monday Okpebholo speaking with engineers and stakeholders during a flood and erosion site inspection in Edo State',
+                        'eyebrow'     => 'ON-SITE FIELD INSPECTION',
+                        'title'       => 'Flood & Erosion Site Assessment',
+                        'description' => 'Governor Sen. Monday Okpebholo joins engineers, project officials, and stakeholders to assess flood-affected corridors and coordinate rapid drainage solutions.',
+                        'slide_class' => 'inspection-slide',
+                    )
+                );
+                ?>
                 <div class="slide-item">
                     <div class="image-layer" style="background-image:url(<?php echo get_template_directory_uri(); ?>/assets/images/banner/banner-8.jpg)"></div>
                     <div class="auto-container">
@@ -65,6 +204,18 @@ endif;
                         </div> 
                     </div>
                 </div>
+                <?php
+                edonewmap_render_hero_split_slide(
+                    array(
+                        'image'       => 'inspection-field-2.jpg',
+                        'aria_label'  => 'Governor Sen. Monday Okpebholo and engineers inspecting active gully erosion and stormwater remediation works in Edo State',
+                        'eyebrow'     => 'CLIMATE & WATERSHED ACTION',
+                        'title'       => 'Monitoring Remediation Works',
+                        'description' => 'On-the-ground supervision of active gully erosion control and stormwater containment works protecting lives, infrastructure, and local communities.',
+                        'slide_class' => 'inspection-slide',
+                    )
+                );
+                ?>
                 <div class="slide-item">
                     <div class="image-layer" style="background-image:url(<?php echo get_template_directory_uri(); ?>/assets/images/banner/banner-7.jpg)"></div>
                     <div class="auto-container">
@@ -78,6 +229,7 @@ endif;
                         </div> 
                     </div>
                 </div>
+                <?php edonewmap_render_governor_hero_slide( 'governor-okpebholo-2.jpg' ); ?>
             </div>
         </section>
         <!-- banner-section end -->
@@ -197,9 +349,9 @@ endif;
         <div class="row clearfix">
             
             <?php
-            // 1. QUERY THE 4 LATEST PROJECTS for the Homepage (CPT 'project' and posts)
+            // 1. QUERY THE 4 LATEST PROJECTS for the Homepage (CPT 'project')
             $project_args = array(
-                'post_type'      => array('project', 'post'),
+                'post_type'      => 'project',
                 'posts_per_page' => 4,             
                 'orderby'        => 'date',
                 'order'          => 'DESC'
@@ -465,6 +617,37 @@ endif;
         </div>
     </div>
 </section>
+
+<?php
+$home_notices = edonewmap_get_active_notices( 4 );
+if ( ! empty( $home_notices ) ) :
+    $notices_archive_url = get_post_type_archive_link( 'notice' );
+    if ( empty( $notices_archive_url ) ) {
+        $notices_archive_url = site_url( '/notices' );
+    }
+    $home_stack_class = ( 1 === count( $home_notices ) ) ? 'nm-notices-stack nm-notices-stack--single' : 'nm-notices-stack';
+?>
+<!-- Notices & Announcements Section (rendered only when active notices exist) -->
+<section class="notices-section nm-notices-section sec-pad">
+    <div class="auto-container">
+        <div class="sec-title centred">
+            <h6><i class="flaticon-star text-success"></i><span>Public Information</span><i class="flaticon-star text-success"></i></h6>
+            <h2>Notices &amp; Official Announcements</h2>
+            <div class="title-shape"></div>
+        </div>
+        <div class="<?php echo esc_attr( $home_stack_class ); ?> mt-5">
+            <?php
+            foreach ( $home_notices as $home_notice ) {
+                edonewmap_render_notice_card( $home_notice );
+            }
+            ?>
+        </div>
+        <div class="text-center mt-5">
+            <a href="<?php echo esc_url( $notices_archive_url ); ?>" class="btn btn-success btn-lg px-4 py-2">View All Notices</a>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 <!-- Partners & Stakeholders Section (TOR §4B) -->
 <section class="clients-section bg-light py-5 border-top">

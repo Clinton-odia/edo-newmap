@@ -2,9 +2,9 @@
 
 <?php while ( have_posts() ) : the_post(); ?>
 
-    <section class="page-title" style="background-image: url(<?php echo get_template_directory_uri(); ?>/assets/images/background/bgnd-1.jpg); padding: 80px 0px 23px 0px;">
+    <section class="page-title" style="background-image: url(<?php echo get_template_directory_uri(); ?>/assets/images/background/bgnd-1.jpg);">
         <div class="auto-container">
-            </div>
+        </div>
     </section>
 
     <section class="sidebar-page-container sec-pad">

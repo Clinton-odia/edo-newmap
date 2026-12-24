@@ -8,7 +8,7 @@
     $objectives  = get_post_meta(get_the_ID(), '_project_objectives', true);
 ?>
 
-    <section class="page-title" style="padding: 120px 0px 60px 0px; background-size: cover; background-position: center; background-image: url(<?php 
+    <section class="page-title" style="background-image: url(<?php 
         if (has_post_thumbnail()) {
             echo get_the_post_thumbnail_url(get_the_ID(), 'full');
         } else {

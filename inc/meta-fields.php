@@ -92,11 +92,43 @@ function edonewmap_render_project_meta_box($post) {
 function edonewmap_render_notice_meta_box($post) {
     wp_nonce_field('edonewmap_save_notice_meta', 'notice_meta_nonce');
 
-    $priority    = get_post_meta($post->ID, '_notice_priority', true);
-    $expiry_date = get_post_meta($post->ID, '_notice_expiry_date', true);
-    $doc_link    = get_post_meta($post->ID, '_notice_doc_link', true);
+    $category        = get_post_meta($post->ID, '_notice_category', true);
+    $priority        = get_post_meta($post->ID, '_notice_priority', true);
+    $ref_number      = get_post_meta($post->ID, '_notice_ref_number', true);
+    $institution     = get_post_meta($post->ID, '_notice_institution', true);
+    $department      = get_post_meta($post->ID, '_notice_department', true);
+    $employment_type = get_post_meta($post->ID, '_notice_employment_type', true);
+    $location        = get_post_meta($post->ID, '_notice_location', true);
+    $vacancies       = get_post_meta($post->ID, '_notice_vacancies', true);
+    $opening_date    = get_post_meta($post->ID, '_notice_opening_date', true);
+    $deadline        = get_post_meta($post->ID, '_notice_deadline', true);
+    $eligibility     = get_post_meta($post->ID, '_notice_eligibility', true);
+    $cta_text        = get_post_meta($post->ID, '_notice_cta_text', true);
+    $cta_url         = get_post_meta($post->ID, '_notice_cta_url', true);
+    $expiry_date     = get_post_meta($post->ID, '_notice_expiry_date', true);
+    $doc_link        = get_post_meta($post->ID, '_notice_doc_link', true);
+
+    $categories = array(
+        'Public Notice',
+        'Government Announcement',
+        'Job Opportunity',
+        'Tender Notice',
+        'Press Release',
+        'Scholarship',
+        'Public Service',
+    );
     ?>
     <table class="form-table">
+        <tr>
+            <th><label for="notice_category"><?php _e('Announcement Category', '_s'); ?></label></th>
+            <td>
+                <select name="notice_category" id="notice_category" class="widefat">
+                    <?php foreach ($categories as $cat_label) : ?>
+                        <option value="<?php echo esc_attr($cat_label); ?>" <?php selected($category, $cat_label); ?>><?php echo esc_html($cat_label); ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </td>
+        </tr>
         <tr>
             <th><label for="notice_priority"><?php _e('Priority Badge', '_s'); ?></label></th>
             <td>
@@ -108,15 +140,81 @@ function edonewmap_render_notice_meta_box($post) {
             </td>
         </tr>
         <tr>
-            <th><label for="notice_expiry_date"><?php _e('Expiration Date (Optional)', '_s'); ?></label></th>
+            <th><label for="notice_ref_number"><?php _e('Reference Number (Optional)', '_s'); ?></label></th>
             <td>
-                <input type="date" name="notice_expiry_date" id="notice_expiry_date" value="<?php echo esc_attr($expiry_date); ?>" class="widefat" />
+                <input type="text" name="notice_ref_number" id="notice_ref_number" value="<?php echo esc_attr($ref_number); ?>" class="widefat" placeholder="e.g. EDO/NEWMAP-EIB/2026/001" />
             </td>
         </tr>
         <tr>
-            <th><label for="notice_doc_link"><?php _e('Attachment / External Link URL', '_s'); ?></label></th>
+            <th><label for="notice_institution"><?php _e('Publishing Institution (Optional)', '_s'); ?></label></th>
+            <td>
+                <input type="text" name="notice_institution" id="notice_institution" value="<?php echo esc_attr($institution); ?>" class="widefat" placeholder="Defaults to EDO NEWMAP-EIB" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_department"><?php _e('Ministry / Department (Optional)', '_s'); ?></label></th>
+            <td>
+                <input type="text" name="notice_department" id="notice_department" value="<?php echo esc_attr($department); ?>" class="widefat" placeholder="Defaults to Edo State Flood, Erosion & Watershed Management Agency" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_location"><?php _e('Location (Optional)', '_s'); ?></label></th>
+            <td>
+                <input type="text" name="notice_location" id="notice_location" value="<?php echo esc_attr($location); ?>" class="widefat" placeholder="e.g. Benin City, Edo State" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_employment_type"><?php _e('Employment Type (Optional)', '_s'); ?></label></th>
+            <td>
+                <input type="text" name="notice_employment_type" id="notice_employment_type" value="<?php echo esc_attr($employment_type); ?>" class="widefat" placeholder="e.g. Full-Time, Contract, Internship" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_vacancies"><?php _e('Number of Vacancies (Optional)', '_s'); ?></label></th>
+            <td>
+                <input type="text" name="notice_vacancies" id="notice_vacancies" value="<?php echo esc_attr($vacancies); ?>" class="widefat" placeholder="e.g. 12 Positions" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_opening_date"><?php _e('Opening Date (Optional)', '_s'); ?></label></th>
+            <td>
+                <input type="date" name="notice_opening_date" id="notice_opening_date" value="<?php echo esc_attr($opening_date); ?>" class="widefat" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_deadline"><?php _e('Application / Submission Deadline (Optional)', '_s'); ?></label></th>
+            <td>
+                <input type="date" name="notice_deadline" id="notice_deadline" value="<?php echo esc_attr($deadline); ?>" class="widefat" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_eligibility"><?php _e('Eligibility (Optional)', '_s'); ?></label></th>
+            <td>
+                <input type="text" name="notice_eligibility" id="notice_eligibility" value="<?php echo esc_attr($eligibility); ?>" class="widefat" placeholder="e.g. B.Sc / HND in Civil Engineering or Environmental Science" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_cta_text"><?php _e('CTA Button Label (Optional)', '_s'); ?></label></th>
+            <td>
+                <input type="text" name="notice_cta_text" id="notice_cta_text" value="<?php echo esc_attr($cta_text); ?>" class="widefat" placeholder="Defaults to Read Full Announcement (e.g. Apply Now)" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_cta_url"><?php _e('CTA Button URL (Optional)', '_s'); ?></label></th>
+            <td>
+                <input type="url" name="notice_cta_url" id="notice_cta_url" value="<?php echo esc_attr($cta_url); ?>" class="widefat" placeholder="Leave blank to open this notice page" />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_doc_link"><?php _e('Attachment / Document Download URL (Optional)', '_s'); ?></label></th>
             <td>
                 <input type="url" name="notice_doc_link" id="notice_doc_link" value="<?php echo esc_attr($doc_link); ?>" class="widefat" placeholder="https://..." />
+            </td>
+        </tr>
+        <tr>
+            <th><label for="notice_expiry_date"><?php _e('Expiration Date (Optional — hides notice after date)', '_s'); ?></label></th>
+            <td>
+                <input type="date" name="notice_expiry_date" id="notice_expiry_date" value="<?php echo esc_attr($expiry_date); ?>" class="widefat" />
             </td>
         </tr>
     </table>
@@ -151,14 +249,35 @@ function edonewmap_save_custom_meta($post_id) {
 
     // Save Notice Meta
     if (isset($_POST['notice_meta_nonce']) && wp_verify_nonce($_POST['notice_meta_nonce'], 'edonewmap_save_notice_meta')) {
-        if (isset($_POST['notice_priority'])) {
-            update_post_meta($post_id, '_notice_priority', sanitize_text_field($_POST['notice_priority']));
+        $text_fields = array(
+            'notice_category'        => '_notice_category',
+            'notice_priority'        => '_notice_priority',
+            'notice_ref_number'      => '_notice_ref_number',
+            'notice_institution'     => '_notice_institution',
+            'notice_department'      => '_notice_department',
+            'notice_employment_type' => '_notice_employment_type',
+            'notice_location'        => '_notice_location',
+            'notice_vacancies'       => '_notice_vacancies',
+            'notice_opening_date'    => '_notice_opening_date',
+            'notice_deadline'        => '_notice_deadline',
+            'notice_eligibility'     => '_notice_eligibility',
+            'notice_cta_text'        => '_notice_cta_text',
+            'notice_expiry_date'     => '_notice_expiry_date',
+        );
+        foreach ($text_fields as $post_key => $meta_key) {
+            if (isset($_POST[$post_key])) {
+                update_post_meta($post_id, $meta_key, sanitize_text_field(wp_unslash($_POST[$post_key])));
+            }
         }
-        if (isset($_POST['notice_expiry_date'])) {
-            update_post_meta($post_id, '_notice_expiry_date', sanitize_text_field($_POST['notice_expiry_date']));
-        }
-        if (isset($_POST['notice_doc_link'])) {
-            update_post_meta($post_id, '_notice_doc_link', esc_url_raw($_POST['notice_doc_link']));
+
+        $url_fields = array(
+            'notice_cta_url'  => '_notice_cta_url',
+            'notice_doc_link' => '_notice_doc_link',
+        );
+        foreach ($url_fields as $post_key => $meta_key) {
+            if (isset($_POST[$post_key])) {
+                update_post_meta($post_id, $meta_key, esc_url_raw(wp_unslash($_POST[$post_key])));
+            }
         }
     }
 }

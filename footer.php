@@ -24,6 +24,12 @@
                         <div class="widget-content">
                             <p>Edo NEWMAP-EIB is the European Investment Bank-Assisted Nigeria Climate Adaptation -
                                 Erosion and Watershed Project aimed at reducing land degradation</p>
+                            <div class="footer-social-wrap">
+                                <h5>Follow Us</h5>
+                                <ul class="footer-social-links clearfix">
+                                    <?php edonewmap_render_social_links(); ?>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -51,6 +57,9 @@
                                     <li><a href="<?php echo site_url('/news'); ?>">News</a></li>
                                     <li><a href="<?php echo site_url('/faq'); ?>">FAQs</a></li>
                                     <li><a href="<?php echo site_url('/contact'); ?>">Contact</a></li>
+                                    <li><a href="<?php echo site_url('/privacy-policy'); ?>">Privacy Policy</a></li>
+                                    <li><a href="<?php echo site_url('/sitemap'); ?>">Sitemap</a></li>
+                                    <li><a href="<?php echo wp_login_url(); ?>">Admin Login</a></li>
                                 </ul>
                             <?php } ?>
                         </div>
@@ -70,11 +79,11 @@
                                 </li>
                                 <li>
                                     <h5>Phone</h5>
-                                    <p>+2348173150000, +2348173750000</p>
+                                    <p><?php edonewmap_render_phone_links(); ?></p>
                                 </li>
                                 <li>
                                     <h5>Email</h5>
-                                    <p>edonewmapeib@gmail.com</p>
+                                    <p><a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>"><?php echo esc_html( edonewmap_get_official_email() ); ?></a></p>
                                 </li>
                             </ul>
                         </div>
@@ -119,7 +128,7 @@
 
 
 <!-- Floating WhatsApp Live Chat Widget (TOR §4B #11) -->
-<a href="https://wa.me/2348173150000?text=Hello%20EDO%20NEWMAP-EIB%20Team" target="_blank" class="whatsapp-float-btn"
+<a href="<?php echo esc_url( edonewmap_get_whatsapp_url( 'Hello EDO NEWMAP-EIB Team' ) ); ?>" target="_blank" class="whatsapp-float-btn"
     title="Chat with EDO NEWMAP-EIB Support">
     <i class="fab fa-whatsapp"></i>
     <span class="whatsapp-text">Live Support</span>
@@ -129,7 +138,8 @@
     .whatsapp-float-btn {
         position: fixed;
         bottom: 25px;
-        right: 25px;
+        left: 25px;
+        right: auto;
         background-color: #25d366;
         color: #fff !important;
         border-radius: 50px;
@@ -154,19 +164,86 @@
         box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.4);
     }
 
+    .scroll-top.open {
+        bottom: 140px;
+    }
+
     @media (max-width: 767px) {
         .whatsapp-float-btn .whatsapp-text {
             display: none;
         }
 
         .whatsapp-float-btn {
+            bottom: 18px;
+            left: 18px;
             padding: 14px;
             border-radius: 50%;
         }
+
+        .scroll-top.open {
+            bottom: 125px;
+            right: 18px;
+        }
+    }
+
+    .footer-social-wrap {
+        margin-top: 22px;
+    }
+
+    .footer-social-wrap h5 {
+        font-size: 16px;
+        line-height: 24px;
+        color: #ffffff;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .footer-social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .footer-social-links li a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        font-size: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .footer-social-links li a:hover {
+        background-color: #309E5A;
+        border-color: #309E5A;
+        color: #ffffff;
+        transform: translateY(-2px);
     }
 </style>
 
 <?php wp_footer(); ?>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b2cfcc3c6b19144448c10e1/1kajrmnkr';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 
 </body>
 

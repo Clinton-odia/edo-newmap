@@ -186,6 +186,11 @@ require get_template_directory() . '/inc/cpt-registers.php';
  */
 require get_template_directory() . '/inc/meta-fields.php';
 
+/**
+ * Theme Custom Admin & Login Styles
+ */
+require get_template_directory() . '/inc/admin-styles.php';
+
 // function my_awesome_scripts()
 // {
 // 	wp_enqueue_style("style", get_template_directory_uri() . "/assets/main.css", [], false);
@@ -206,6 +211,7 @@ function edofewma_scripts() {
     // 2. MAIN THEME CSS (Bundled by Webpack from SCSS)
     // We add 'bootstrap-css' as a dependency so our styles load AFTER bootstrap
     wp_enqueue_style( 'edofewma-main-style', get_template_directory_uri() . '/assets/main.css', array('bootstrap-css'), '1.0.0' );
+    wp_enqueue_style( 'edonewmap-notices-style', get_template_directory_uri() . '/assets/css/notices.css', array('edofewma-main-style'), '1.0.0' );
 
     // 3. SCRIPTS (Keep your existing JS setup)
     wp_enqueue_script('jquery');
@@ -253,6 +259,11 @@ if (!is_admin()) {
         exit;
     }
 }
+
+// 4. Exclude user/author archives from XML sitemaps to match user enumeration hardening
+add_filter('wp_sitemaps_add_provider', function($provider, $name) {
+    return ('users' === $name) ? false : $provider;
+}, 10, 2);
 
 /**
  * Performance & SEO Optimization (TOR §4F & §4H)

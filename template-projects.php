@@ -15,6 +15,123 @@ get_header(); ?>
     </div>
 </section>
 
+<style>
+    /* Override Theme SCSS Absolute Positioning Bug on Project Cards */
+    .portfolio-section .portfolio-block-one .inner-box {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+        border-radius: 10px !important;
+        border: 1px solid rgba(0, 0, 0, 0.08) !important;
+        transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    }
+    
+    .portfolio-section .portfolio-block-one .inner-box:hover {
+        transform: translateY(-6px) !important;
+        box-shadow: 0 14px 28px rgba(7, 106, 60, 0.15), 0 10px 10px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    .portfolio-section .portfolio-block-one .inner-box .image-box {
+        position: relative !important;
+        display: block !important;
+        width: 100% !important;
+        height: 220px !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        background: #f4f6f8 !important;
+        border-radius: 10px 10px 0 0 !important;
+    }
+
+    .portfolio-section .portfolio-block-one .inner-box .image-box img {
+        width: 100% !important;
+        height: 220px !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        opacity: 1 !important;
+        transition: transform 0.5s ease !important;
+    }
+
+    .portfolio-section .portfolio-block-one .inner-box:hover .image-box img {
+        opacity: 1 !important;
+        transform: scale(1.05) !important;
+    }
+
+    /* Reset Theme's Forced Absolute Positioning on Content Box */
+    .portfolio-section .portfolio-block-one .inner-box .content-box {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        flex-grow: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        padding: 1.25rem !important;
+        background: #ffffff !important;
+        z-index: 2 !important;
+        text-align: left !important;
+    }
+
+    .portfolio-section .portfolio-block-one .inner-box .content-box h4 {
+        font-size: 1.15rem !important;
+        line-height: 1.4 !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .portfolio-section .portfolio-block-one .inner-box .content-box h4 a {
+        color: #1a202c !important;
+        transition: color 0.2s ease !important;
+    }
+
+    .portfolio-section .portfolio-block-one .inner-box .content-box h4 a:hover {
+        color: #076a3c !important;
+    }
+
+    /* Reset Theme's Absolute Translate Link */
+    .portfolio-section .portfolio-block-one .inner-box .content-box .link {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        margin-top: 1rem !important;
+        padding-top: 0.75rem !important;
+        border-top: 1px solid #edf2f7 !important;
+    }
+
+    .portfolio-section .portfolio-block-one .inner-box .content-box .link a.btn {
+        width: 100% !important;
+        height: auto !important;
+        line-height: 1.5 !important;
+        border-radius: 6px !important;
+        transform: none !important;
+        box-shadow: none !important;
+        font-weight: 600 !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .portfolio-section .portfolio-block-one .inner-box .content-box .link a.btn:hover {
+        background-color: #076a3c !important;
+        border-color: #076a3c !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 12px rgba(7, 106, 60, 0.3) !important;
+    }
+
+    .portfolio-section .portfolio-block-one .inner-box .content-box .link a.btn i {
+        transition: transform 0.3s ease !important;
+        display: inline-block !important;
+    }
+
+    .portfolio-section .portfolio-block-one .inner-box .content-box .link a.btn:hover i {
+        transform: translateX(4px) !important;
+    }
+</style>
+
 <section class="portfolio-section sec-pad bg-color-1">
     <div class="auto-container">
         <div class="sec-title centred">
@@ -26,29 +143,9 @@ get_header(); ?>
         <div class="sortable-masonry mt-4">
             <div class="items-container row clearfix">
                 <?php
-                // Query both CPT 'project' and posts categorized as 'projects'
-                $args = array(
-                    'post_type'      => array('project', 'post'),
-                    'posts_per_page' => -1,
-                    'orderby'        => 'date',
-                    'order'          => 'DESC',
-                    'tax_query'      => array(
-                        'relation' => 'OR',
-                        array(
-                            'taxonomy' => 'category',
-                            'field'    => 'slug',
-                            'terms'    => array('projects'),
-                        ),
-                        array(
-                            'taxonomy' => 'project_category',
-                            'operator' => 'EXISTS',
-                        )
-                    )
-                );
-
-                // Fallback query if tax_query returns empty
+                // Query strictly Custom Post Type 'project'
                 $projects = new WP_Query(array(
-                    'post_type'      => array('project', 'post'),
+                    'post_type'      => 'project',
                     'posts_per_page' => -1,
                     'orderby'        => 'date',
                     'order'          => 'DESC',

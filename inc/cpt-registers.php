@@ -38,9 +38,9 @@ function edonewmap_register_cpts() {
         'show_ui'            => true,
         'show_in_menu'       => true,
         'query_var'          => true,
-        'rewrite'            => array('slug' => 'projects'),
+        'rewrite'            => array('slug' => 'projects', 'with_front' => false),
         'capability_type'    => 'post',
-        'has_archive'        => true,
+        'has_archive'        => false,
         'hierarchical'       => false,
         'menu_position'      => 5,
         'menu_icon'          => 'dashicons-portfolio',
@@ -151,3 +151,14 @@ function edonewmap_search_filter($query) {
     return $query;
 }
 add_filter('pre_get_posts', 'edonewmap_search_filter');
+
+/**
+ * Automatically flush rewrite rules once to register new CPT permalink structures
+ */
+function edonewmap_flush_cpt_permalinks_once() {
+    if (!get_option('edonewmap_flushed_cpt_rules_v4')) {
+        flush_rewrite_rules();
+        update_option('edonewmap_flushed_cpt_rules_v4', '1');
+    }
+}
+add_action('init', 'edonewmap_flush_cpt_permalinks_once', 99);
