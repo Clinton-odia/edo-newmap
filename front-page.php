@@ -186,6 +186,49 @@ foreach ( $urgent_notices as $urgent_notice ) :
             max-width: 150px;
         }
     }
+
+    .clients-section .partner-card {
+        height: 112px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 20px;
+        border: 1px solid #e3ebe6;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .clients-section .partner-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(7, 106, 60, 0.1) !important;
+    }
+
+    .clients-section .partner-card img {
+        max-height: 70px;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+    }
+
+    .clients-section .partner-card img.partner-logo-seal {
+        max-height: 78px;
+    }
+
+    @media (max-width: 575px) {
+        .clients-section .partner-card {
+            height: 96px;
+            padding: 12px 14px;
+        }
+
+        .clients-section .partner-card img {
+            max-height: 58px;
+        }
+
+        .clients-section .partner-card img.partner-logo-seal {
+            max-height: 64px;
+        }
+    }
 </style>
 <!--background: #252638;-->
 <title>EDO NEWMAP-EIB, Benin</title>
@@ -316,7 +359,7 @@ foreach ( $urgent_notices as $urgent_notice ) :
                                 </div>
                                 <div class="text">
                                     
-                                    <p class="text-white">EDO NEWMAP-EIB (the European Investment Bank-Assisted Nigeria Climate Adaptation - Erosion and Watershed Project) was founded as the state's principal initiative for climate change mitigation, flood and erosion control, catchment and watershed management, and other environmental challenges.</p>
+                                    <p class="text-white">Edo NEWMAP-EIB is on a mission to contribute to Edo State climate change adaptation, resilience and mitigation through watershed management approach for sustainable development in line with Governor's SHINE Agenda.</p>
                                 </div>
                             </div>
                         </div>
@@ -360,61 +403,6 @@ foreach ( $urgent_notices as $urgent_notice ) :
     height: 260px;      /* Adjust height as needed */
     object-fit: cover;  /* Prevents squishing */
 }
-    .about-emblem-col {
-        padding-top: 20px;
-    }
-
-    .about-emblem-img {
-        width: 100%;
-        max-width: 210px;
-        height: auto;
-        display: block;
-        margin: 0 auto;
-    }
-
-    @media (max-width: 991px) {
-        .about-emblem-col {
-            padding-top: 28px;
-        }
-
-        .about-emblem-img {
-            max-width: 180px;
-        }
-    }
-
-    @media (max-width: 575px) {
-        .about-emblem-img {
-            max-width: 150px;
-        }
-    }
-</style>
-            .about-emblem-col {
-        padding-top: 20px;
-    }
-
-    .about-emblem-img {
-        width: 100%;
-        max-width: 210px;
-        height: auto;
-        display: block;
-        margin: 0 auto;
-    }
-
-    @media (max-width: 991px) {
-        .about-emblem-col {
-            padding-top: 28px;
-        }
-
-        .about-emblem-img {
-            max-width: 180px;
-        }
-    }
-
-    @media (max-width: 575px) {
-        .about-emblem-img {
-            max-width: 150px;
-        }
-    }
 </style>
 
         <!-- explore-section -->
@@ -739,26 +727,38 @@ if ( ! empty( $home_notices ) ) :
             <div class="title-shape"></div>
         </div>
         <div class="row align-items-center justify-content-center text-center">
+            <?php
+            $partners = array(
+                array(
+                    'file'  => 'eib-logo.svg',
+                    'name'  => 'European Investment Bank (EIB)',
+                    'class' => '',
+                ),
+                array(
+                    'file'  => 'world-bank-group-logo.svg',
+                    'name'  => 'World Bank Group',
+                    'class' => '',
+                ),
+                array(
+                    'file'  => 'federal-ministry-of-environment-logo.png',
+                    'name'  => 'Federal Ministry of Environment',
+                    'class' => '',
+                ),
+                array(
+                    'file'  => 'edo-state-government-seal.png',
+                    'name'  => 'Edo State Government',
+                    'class' => 'partner-logo-seal',
+                ),
+            );
+            foreach ( $partners as $partner ) :
+                $partner_logo_url = get_template_directory_uri() . '/assets/images/partners/' . $partner['file'];
+            ?>
             <div class="col-lg-3 col-md-6 col-6 mb-4">
-                <div class="partner-card bg-white p-3 rounded shadow-sm">
-                    <h5 class="m-0 font-weight-bold text-success"><i class="fas fa-university mr-2"></i> European Investment Bank (EIB)</h5>
+                <div class="partner-card bg-white rounded shadow-sm" title="<?php echo esc_attr( $partner['name'] ); ?>">
+                    <img src="<?php echo esc_url( $partner_logo_url ); ?>" alt="<?php echo esc_attr( $partner['name'] ); ?>"<?php echo ! empty( $partner['class'] ) ? ' class="' . esc_attr( $partner['class'] ) . '"' : ''; ?> loading="lazy">
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6 col-6 mb-4">
-                <div class="partner-card bg-white p-3 rounded shadow-sm">
-                    <h5 class="m-0 font-weight-bold text-primary"><i class="fas fa-globe-africa mr-2"></i> World Bank Group</h5>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-6 mb-4">
-                <div class="partner-card bg-white p-3 rounded shadow-sm">
-                    <h5 class="m-0 font-weight-bold text-dark"><i class="fas fa-landmark mr-2"></i> Federal Ministry of Environment</h5>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-6 mb-4">
-                <div class="partner-card bg-white p-3 rounded shadow-sm">
-                    <h5 class="m-0 font-weight-bold text-success"><i class="fas fa-shield-alt mr-2"></i> Edo State Government</h5>
-                </div>
-            </div>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>

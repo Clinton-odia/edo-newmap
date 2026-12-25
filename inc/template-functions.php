@@ -51,7 +51,7 @@ function edonewmap_get_official_address() {
  * @return string
  */
 function edonewmap_get_official_email() {
-	return 'Info@edonewmapeib.com';
+	return 'info@edonewmapeib.com';
 }
 
 /**
