@@ -12,12 +12,12 @@ get_header()?>
                         <div class="content_block_1">
                             <div class="content-box">
                                 <div class="sec-title">
-                                    <h6><i class="flaticon-star"></i><span>About Edo FEWMA</span></h6>
+                                    <h6><i class="flaticon-star"></i><span>About EDO NEWMAP-EIB</span></h6>
                                     <h2>State Project Coordinator</h2>
                                     <div class="title-shape"></div>
                                 </div>
                                 <div class="text">
-                                   <h5>Hon. Bawa Mohammed Okoyomoh is the Chief Executive Officer (CEO) of the Edo State Flood, Erosion and Watershed Management Agency (EDOFEWMA).</h5>
+                                   <h5>Hon. Bawa Mohammed Okoyomoh is the Chief Executive Officer (CEO) / Project Coordinator of EDO NEWMAP-EIB.</h5>
                                    
                                     
                                     <p>He is also the Project Coordinator, Edo State Nigeria Climate Adaptation-Erosion and Watershed Project (NEWMAP-EIB), a European Investment Bank-assisted project responsible for tackling hydra-headed climate-change challenges domiciled in the Ministry of Environment of the State Government. </p><br/>
@@ -39,7 +39,7 @@ get_header()?>
                             <div class="image-box">
                                 <figure class="image"><img src="<?php echo  get_template_directory_uri(); ?>/assets/images/team/ceo.png" alt=""></figure>
                                 <div class="text">
-                                    <h4>HON. BAWA MOHAMMED OKOYOMOH, CEO EdoFEWMA/PC Edo State NEWMAP-EIB</h4>
+                                    <h4>HON. BAWA MOHAMMED OKOYOMOH, CEO / PC EDO NEWMAP-EIB</h4>
                                 </div>
                             </div>
                         </div>

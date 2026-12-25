@@ -198,7 +198,7 @@ require get_template_directory() . '/inc/admin-styles.php';
 // }
 // add_action("wp_enqueue_scripts", "my_awesome_scripts");
 
-function edofewma_scripts() {
+function edonewmap_scripts() {
     // 1. VENDOR CSS (Loaded directly from assets/css/)
     wp_enqueue_style( 'bootstrap-css', get_template_directory_uri() . '/assets/css/bootstrap.css', array(), '1.0' );
     wp_enqueue_style( 'animate-css', get_template_directory_uri() . '/assets/css/animate.css', array(), '1.0' );
@@ -210,8 +210,8 @@ function edofewma_scripts() {
 
     // 2. MAIN THEME CSS (Bundled by Webpack from SCSS)
     // We add 'bootstrap-css' as a dependency so our styles load AFTER bootstrap
-    wp_enqueue_style( 'edofewma-main-style', get_template_directory_uri() . '/assets/main.css', array('bootstrap-css'), '1.0.0' );
-    wp_enqueue_style( 'edonewmap-notices-style', get_template_directory_uri() . '/assets/css/notices.css', array('edofewma-main-style'), '1.0.0' );
+    wp_enqueue_style( 'edonewmap-main-style', get_template_directory_uri() . '/assets/main.css', array('bootstrap-css'), '1.0.0' );
+    wp_enqueue_style( 'edonewmap-notices-style', get_template_directory_uri() . '/assets/css/notices.css', array('edonewmap-main-style'), '1.0.0' );
 
     // 3. SCRIPTS (Keep your existing JS setup)
     wp_enqueue_script('jquery');
@@ -234,9 +234,9 @@ function edofewma_scripts() {
 
     // 3. MAIN CUSTOM SCRIPT
     // We load this LAST because it uses all the plugins above
-    wp_enqueue_script( 'edofewma-script-js', get_template_directory_uri() . '/assets/js/script.js', array('jquery', 'owl-js', 'bootstrap-js'), '1.0', true );
+    wp_enqueue_script( 'edonewmap-script-js', get_template_directory_uri() . '/assets/js/script.js', array('jquery', 'owl-js', 'bootstrap-js'), '1.0', true );
 }
-add_action( 'wp_enqueue_scripts', 'edofewma_scripts' );
+add_action( 'wp_enqueue_scripts', 'edonewmap_scripts' );
 
 /**
  * Security Hardening & Compliance (TOR §4E)

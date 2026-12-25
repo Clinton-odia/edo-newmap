@@ -22,7 +22,7 @@ get_header(); ?>
                 <div class="info-block-one h-100 bg-white p-4 rounded shadow-sm text-center">
                     <div class="icon-box text-success mb-3" style="font-size: 40px;"><i class="flaticon-map"></i></div>
                     <h4 class="font-weight-bold mb-2">Our Office Address</h4>
-                    <p class="text-muted">5th Floor, Block D, Secretariat Complex, Sapele Road, Benin City, Edo State, Nigeria.</p>
+                    <p class="text-muted"><?php echo esc_html( edonewmap_get_official_address() ); ?></p>
                 </div>
             </div>
 

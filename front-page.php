@@ -159,6 +159,33 @@ foreach ( $urgent_notices as $urgent_notice ) :
             line-height: 1.5;
         }
     }
+    .about-emblem-col {
+        padding-top: 20px;
+    }
+
+    .about-emblem-img {
+        width: 100%;
+        max-width: 210px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 991px) {
+        .about-emblem-col {
+            padding-top: 28px;
+        }
+
+        .about-emblem-img {
+            max-width: 180px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .about-emblem-img {
+            max-width: 150px;
+        }
+    }
 </style>
 <!--background: #252638;-->
 <title>EDO NEWMAP-EIB, Benin</title>
@@ -278,7 +305,7 @@ foreach ( $urgent_notices as $urgent_notice ) :
         <!-- about-section -->
         <section class="about-section sec-pad bg-color-1" style="background-color:#076a3c">
             <div class="auto-container">
-                <div class="row clearfix">
+                <div class="row clearfix align-items-center">
                     <div class="col-lg-9 col-md-12 col-sm-12 content-column">
                         <div class="content_block_1">
                             <div class="content-box">
@@ -289,15 +316,15 @@ foreach ( $urgent_notices as $urgent_notice ) :
                                 </div>
                                 <div class="text">
                                     
-                                    <p class="text-white">The Edo State Flood, Erosion, and Watershed Management Agency (Edo FEWMA) was founded as the state's principal agency for climate change mitigation, flood and erosion control, catchment and watershed management, and other environmental challenges.</p>
+                                    <p class="text-white">EDO NEWMAP-EIB (the European Investment Bank-Assisted Nigeria Climate Adaptation - Erosion and Watershed Project) was founded as the state's principal initiative for climate change mitigation, flood and erosion control, catchment and watershed management, and other environmental challenges.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-12 col-sm-12 image-column" style="padding-top:50px">
+                    <div class="col-lg-3 col-md-12 col-sm-12 image-column about-emblem-col">
                         <div class="image_block_1">
-                            <div class="image-box">
-                                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/logo-sidebar2.png" alt="EDO NEWMAP-EIB">
+                            <div class="image-box text-center">
+                                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/logo-sidebar2.png" alt="EDO NEWMAP-EIB" class="about-emblem-img">
 <!--                                <div class="text">
                                     <h4>“Residents Showed Commitment & Courage In this Crucial Situation.”</h4>
                                 </div>
@@ -333,8 +360,62 @@ foreach ( $urgent_notices as $urgent_notice ) :
     height: 260px;      /* Adjust height as needed */
     object-fit: cover;  /* Prevents squishing */
 }
+    .about-emblem-col {
+        padding-top: 20px;
+    }
+
+    .about-emblem-img {
+        width: 100%;
+        max-width: 210px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 991px) {
+        .about-emblem-col {
+            padding-top: 28px;
+        }
+
+        .about-emblem-img {
+            max-width: 180px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .about-emblem-img {
+            max-width: 150px;
+        }
+    }
 </style>
-        </style>
+            .about-emblem-col {
+        padding-top: 20px;
+    }
+
+    .about-emblem-img {
+        width: 100%;
+        max-width: 210px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 991px) {
+        .about-emblem-col {
+            padding-top: 28px;
+        }
+
+        .about-emblem-img {
+            max-width: 180px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .about-emblem-img {
+            max-width: 150px;
+        }
+    }
+</style>
 
         <!-- explore-section -->
         <section class="explore-section centred bg-color-2">

@@ -37,6 +37,15 @@ function _s_pingback_header() {
 add_action( 'wp_head', '_s_pingback_header' );
 
 /**
+ * Returns the official office address for EDO NEWMAP-EIB.
+ *
+ * @return string
+ */
+function edonewmap_get_official_address() {
+	return '5th Floor, Block D, Secretariat Complex, Sapele Road, Benin City, Edo State, Nigeria.';
+}
+
+/**
  * Returns the official contact email address for EDO NEWMAP-EIB.
  *
  * @return string
@@ -321,7 +330,7 @@ function edonewmap_render_notice_card( $notice, $args = array() ) {
 	}
 	$department = get_post_meta( $notice_id, '_notice_department', true );
 	if ( empty( $department ) ) {
-		$department = 'Edo State Flood, Erosion & Watershed Management Agency';
+		$department = 'Nigeria Climate Adaptation - Erosion and Watershed Project';
 	}
 
 	$doc_link = get_post_meta( $notice_id, '_notice_doc_link', true );

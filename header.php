@@ -67,72 +67,6 @@
     <div class="boxed_wrapper">
 
 
-        <!-- preloader -->
-        <!-- <div class="loader-wrap">
-            <div class="preloader"> -->
-                <!--<div class="preloader-close">Preloader Close</div>-->
-                <!-- <div id="handle-preloader" class="handle-preloader">
-                    <div class="animation-preloader">
-                        <div class="spinner"></div>
-                        <div class="txt-loading">
-                            <span data-text-preloader="e" class="letters-loading">
-                                e
-                            </span>
-                            <span data-text-preloader="d" class="letters-loading">
-                                d
-                            </span>
-                            <span data-text-preloader="o" class="letters-loading">
-                                o
-                            </span>
-                            <span data-text-preloader="f" class="letters-loading">
-                                f
-                            </span>
-                            <span data-text-preloader="e" class="letters-loading">
-                                e
-                            </span>
-                            <span data-text-preloader="w" class="letters-loading">
-                                w
-                            </span>
-                            <span data-text-preloader="m" class="letters-loading">
-                                m
-                            </span>
-                            <span data-text-preloader="a" class="letters-loading">
-                                a
-                            </span>
-                        </div>
-                    </div>  
-                </div>
-            </div>
-        </div> -->
-        <!-- preloader end -->
-
-
-        <!-- search-popup -->
-        <!-- <div id="search-popup" class="search-popup">
-            <div class="close-search"><span>Close</span></div>
-            <div class="popup-inner">
-                <div class="overlay-layer"></div>
-                <div class="search-form">
-                    <form method="post" action="https://www.fastrackportal.com/edofewma/index.html">
-                        <div class="form-group">
-                            <fieldset>
-                                <input type="search" class="form-control" name="search-input" value="" placeholder="Search EDOFEWMA" required >
-                                <input type="submit" value="Search Now!" class="theme-btn style-four" style="background: #309E5A;">
-                            </fieldset>
-                        </div>
-                    </form> -->
-                    <!--<h3>Recent Search Keywords</h3>
-                    <ul class="recent-searches">
-                        <li><a href="index.html">Finance</a></li>
-                        <li><a href="index.html">Idea</a></li>
-                        <li><a href="index.html">Service</a></li>
-                        <li><a href="index.html">Growth</a></li>
-                        <li><a href="index.html">Plan</a></li>
-                    </ul>-->
-                <!-- </div>
-            </div>
-        </div> -->
-        <!-- search-popup end -->
                         <div id="search-popup" class="search-popup">
     <div class="close-search"><span>Close</span></div>
     <div class="popup-inner">
@@ -165,12 +99,12 @@
                         <div class="sidebar-info-contents">
                             <div class="content-inner">
                                 <div class="logo">
-                                    <img src="<?php echo get_template_directory_uri(); ?>assets/images/logo-sidebar.png" alt="" />
+                                    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-sidebar2.png' ); ?>" alt="EDO NEWMAP-EIB" />
                                 </div>
                                 <div class="content-box">
                                     <h4 class="mb-1">NEWSLETTER</h4>
                                     <p class="text-white small mb-3" style="line-height:1.2em">Complete the form below to subscribe to our newsletter.</p>
-                                    <form action="https://www.fastrackportal.com/edofewma/index.html" method="post" class="booking-form">
+                                    <form action="<?php echo esc_url( site_url( '/contact' ) ); ?>" method="post" class="booking-form">
                                         <div class="form-group">
                                             <input type="text" name="fname" placeholder="First Name" required="">
                                         </div>
@@ -188,7 +122,7 @@
                                 <div class="contact-info">
                                     <h4>Contact Info</h4>
                                     <ul>
-                                        <li>5th Floor, Block D, Secretariat Complex, Sapele Road,Benin City, Edo State, Nigeria.</li>
+                                        <li><?php echo esc_html( edonewmap_get_official_address() ); ?></li>
                                         <li><?php edonewmap_render_phone_links(); ?></li>
                                         <li><a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>"><?php echo esc_html( edonewmap_get_official_email() ); ?></a></li>
                                     </ul>
@@ -233,7 +167,23 @@
             </div>
 <style>
 .sidebar-info-contents .content-inner .logo {
-  padding:0px 0px 40px;
+  padding:0px 0px 28px;
+}
+
+.sidebar-info-contents .content-inner .logo img {
+    max-height: 90px;
+    width: auto;
+    height: auto;
+}
+
+.mobile-menu .nav-logo {
+    padding: 28px 25px 24px 25px;
+}
+
+.mobile-menu .nav-logo img {
+    max-height: 82px;
+    width: auto;
+    height: auto;
 }
     
     .main-header .logo-box {
@@ -432,12 +382,12 @@
             <div class="close-btn"><i class="fas fa-times"></i></div>
             
             <nav class="menu-box">
-                <div class="nav-logo"><a href="index-2.html"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/logo-2.png" alt="" title=""></a></div>
+                <div class="nav-logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-sidebar2.png' ); ?>" alt="EDO NEWMAP-EIB" title="EDO NEWMAP-EIB"></a></div>
                 <div class="menu-outer"><!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header--></div>
                 <div class="contact-info">
                     <h4>Contact Info</h4>
                     <ul>
-                        <li>Chicago 12, Melborne City, USA</li>
+                        <li><?php echo esc_html( edonewmap_get_official_address() ); ?></li>
                         <li><?php edonewmap_render_phone_links(); ?></li>
                         <li><a href="mailto:<?php echo esc_attr( edonewmap_get_official_email() ); ?>"><?php echo esc_html( edonewmap_get_official_email() ); ?></a></li>
                     </ul>

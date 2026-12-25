@@ -32,7 +32,7 @@ get_header(); ?>
                         <div class="content-box">
                             
                             <div class="sec-title">
-                                <h6><i class="flaticon-star"></i><span>About Edo FEWMA</span></h6>
+                                <h6><i class="flaticon-star"></i><span>About EDO NEWMAP-EIB</span></h6>
                                 
                                 <h2><?php the_title(); ?></h2>
                                 

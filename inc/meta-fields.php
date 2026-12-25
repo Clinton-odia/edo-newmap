@@ -154,7 +154,7 @@ function edonewmap_render_notice_meta_box($post) {
         <tr>
             <th><label for="notice_department"><?php _e('Ministry / Department (Optional)', '_s'); ?></label></th>
             <td>
-                <input type="text" name="notice_department" id="notice_department" value="<?php echo esc_attr($department); ?>" class="widefat" placeholder="Defaults to Edo State Flood, Erosion & Watershed Management Agency" />
+                <input type="text" name="notice_department" id="notice_department" value="<?php echo esc_attr($department); ?>" class="widefat" placeholder="Defaults to Nigeria Climate Adaptation - Erosion and Watershed Project" />
             </td>
         </tr>
         <tr>

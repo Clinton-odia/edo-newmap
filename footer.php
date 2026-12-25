@@ -52,7 +52,6 @@
                                     <li><a href="<?php echo site_url('/overview'); ?>">About Us</a></li>
                                     <li><a href="<?php echo site_url('/projects'); ?>">Projects</a></li>
                                     <li><a href="<?php echo site_url('/gallery'); ?>">Photo Gallery</a></li>
-                                    <li><a href="<?php echo site_url('/downloads'); ?>">Publications</a></li>
                                     <li><a href="<?php echo site_url('/notices'); ?>">Notices</a></li>
                                     <li><a href="<?php echo site_url('/news'); ?>">News</a></li>
                                     <li><a href="<?php echo site_url('/faq'); ?>">FAQs</a></li>
@@ -74,8 +73,7 @@
                             <ul class="info clearfix">
                                 <li>
                                     <!--<h5>Location</h5>-->
-                                    <p>5th Floor, Block D, Secretariat Complex, Sapele Road,Benin City, Edo State,
-                                        Nigeria.</p>
+                                    <p><?php echo esc_html( edonewmap_get_official_address() ); ?></p>
                                 </li>
                                 <li>
                                     <h5>Phone</h5>
